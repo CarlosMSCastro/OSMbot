@@ -329,3 +329,6 @@
 {"t":1795800236,"tipo":"loja","ok":true,"coins":1}
 {"t":1795800347,"tipo":"loja","ok":true,"coins":1}
 {"t":1795800466,"tipo":"loja","ok":true,"coins":1}
+{"t":1796029539,"tipo":"treino","ok":false,"clube":"Septemvri Sofia","jogador":"N. Krastev","erro":"o tempo do treino não baixou"}
+{"t":1796029754,"tipo":"loja","ok":true,"coins":1}
+{"t":1796029840,"tipo":"loja","ok":true,"coins":1}

@@ -1595,6 +1595,73 @@ class SaleStripe(QFrame):
         self.price.setText(f"<b>{sale['price']}</b>&nbsp;&nbsp;·&nbsp;&nbsp;<span style='color:#b8f5c8'>"
                            f"{escape_text(tr(sale['profit']))}</span>")
         self.setToolTip(tip_grid(sale["tip"]))
+        self.by_pos = sale.get("by_pos") or {}
+        self.setCursor(Qt.PointingHandCursor if self.by_pos else Qt.ArrowCursor)
+
+    def mousePressEvent(self, event) -> None:
+        if event.button() == Qt.LeftButton and getattr(self, "by_pos", None):
+            QToolTip.hideText()
+            self.popup = SaleList(self.by_pos)
+            self.popup.show_at(self.mapToGlobal(QPoint(0, self.height() + 4)))
+        super().mousePressEvent(event)
+
+
+class SaleList(QFrame):
+    """All the stripe's "SALE" on click, filtered by general position (owner, 2026-11-30): a chip per position that
+    has any, the table under it; closes on a click outside, as a menu."""
+
+    def __init__(self, by_pos: dict):
+        from PySide6.QtWidgets import QButtonGroup
+
+        super().__init__(None, Qt.Popup | Qt.FramelessWindowHint)
+        self.setStyleSheet(f"SaleList {{ background:{BACKGROUND}; border:1px solid {SALE_BLUE}; border-radius:8px; }}")
+        box = QVBoxLayout(self)
+        box.setContentsMargins(10, 8, 10, 8)
+        box.setSpacing(6)
+        row = QHBoxLayout()
+        row.setSpacing(6)
+        group = QButtonGroup(self)
+        group.setExclusive(True)
+        self.table = QLabel()
+        self.table.setTextFormat(Qt.RichText)
+        scroll = QScrollArea()
+        scroll.setWidget(self.table)
+        scroll.setWidgetResizable(True)
+        scroll.setFrameShape(QFrame.NoFrame)
+        scroll.setStyleSheet("QScrollArea, QScrollArea > QWidget > QWidget { background: transparent; }")
+        self.scroll = scroll
+        for name, grid in by_pos.items():
+            chip = QPushButton(f"{tr(name)} ({len(grid['rows'])})")
+            chip.setCheckable(True)
+            chip.setCursor(Qt.PointingHandCursor)
+            chip.setStyleSheet(f"QPushButton {{ background:#1b1f45; border:1px solid #5a5d80; border-radius:11px; padding:3px 12px; color:{TEXT}; }}"
+                               "QPushButton:hover { border-color:#8b8cf8; }"
+                               f"QPushButton:checked {{ background:{SALE_BLUE}; border-color:{SALE_BLUE}; color:#ffffff; font-weight:bold; }}")
+            chip.clicked.connect(lambda _=False, grid=grid: self.show_grid(grid))
+            group.addButton(chip)
+            row.addWidget(chip)
+        row.addStretch(1)
+        box.addLayout(row)
+        box.addWidget(scroll)
+        first = group.buttons()[0]
+        first.setChecked(True)
+        self.show_grid(next(iter(by_pos.values())))
+
+    def show_grid(self, grid: dict) -> None:
+        self.table.setText(tip_grid(grid))
+        self.table.adjustSize()
+        hint = self.table.sizeHint()
+        self.scroll.setMinimumWidth(hint.width() + 20)
+        self.scroll.setFixedHeight(min(hint.height() + 4, 420))
+        self.adjustSize()
+
+    def show_at(self, point: QPoint) -> None:
+        screen = QApplication.screenAt(point) or QApplication.primaryScreen()
+        area = screen.availableGeometry()
+        x = min(point.x(), area.right() - self.width())
+        y = point.y() if point.y() + self.height() <= area.bottom() else max(area.top(), point.y() - self.height() - 60)
+        self.move(max(area.left(), x), y)
+        self.show()
 
 
 def column_title(text: str = "") -> QLabel:

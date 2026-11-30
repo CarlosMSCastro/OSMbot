@@ -329,10 +329,13 @@ def tired_view(club: dict) -> tuple[str, str]:
     return text, "\n\n".join(tips)
 
 
+SALE_HOVER = 5  # how many the stripe's hover shows (owner, 2026-11-30; was 3); all of them on click
+
+
 def sale_view(club: dict) -> dict | None:
     """The "SALE" worth a look (THEORY.md 7.7), for a blue stripe as the game's (owner, 2026-10-15): the best one, its
     price and estimated resale profit ("?" when the league does not sell at the maximum), its marks and how many more;
-    on hover the 3 as a table, with "suplente" (a specific position with no backup), "reforço" (better than the
+    on hover the first ``SALE_HOVER`` as a table and on click all of them by general position (``by_pos``), with "suplente" (a specific position with no backup), "reforço" (better than the
     weakest starter) and "pechincha". None: no stripe."""
     sale = club.get("sale") or {}
     picks = sale.get("picks") or []
@@ -357,14 +360,28 @@ def sale_view(club: dict) -> dict | None:
     rows = [([pos(p), str(p["rating"]), p["nome"], str(p["idade"]), money(p["preco"]), f"{p['razao']:.2f}".rstrip("0").rstrip(".").replace(".", ",") + "×",
               f"~{money(p['lucro'])}{unsure}", " · ".join(detail(tag, p) for tag in tags(p))],
              False) for p in picks]
-    grid = {"columns": [("Pos", "l"), ("Força", "r"), ("Jogador", "l"), ("Idade", "r"), ("Preço", "r"), ("× valor", "r"),
-                        ("Lucro", "r"), ("", "l")], "rows": rows,
-            "foot": "? = esta liga não vendeu ao máximo nos últimos 3 dias" if unsure else ""}
+    columns = [("Pos", "l"), ("Força", "r"), ("Jogador", "l"), ("Idade", "r"), ("Preço", "r"), ("× valor", "r"),
+               ("Lucro", "r"), ("", "l")]
+    note = "? = esta liga não vendeu ao máximo nos últimos 3 dias" if unsure else ""
+
+    def table(chosen: list, foot: str) -> dict:
+        return {"columns": columns, "rows": chosen, "foot": " · ".join(text for text in (note, foot) if text)}
+
+    more = len(picks) - SALE_HOVER
+    grid = table(rows[:SALE_HOVER], f"+{more} · clica para ver todos e filtrar por posição" if more > 0
+                 else "clica para filtrar por posição")
+    # on click, every one by general position (owner, 2026-11-30): only the positions that have any, in the game's order
+    by_pos = {"Todos": table(rows, "")}
+    for general in ("GR", "DEF", "MED", "ATA"):
+        chosen = [row for row, p in zip(rows, picks) if p["pos"] == general]
+        if chosen:
+            by_pos[general] = table(chosen, "")
     from osmbot.transfers.engine import SALE_RATIO
 
     return {"player": f"{pos(best)} {best['rating']} · {best['nome']}", "price": money(best["preco"]),
             "sale": best["razao"] <= SALE_RATIO and not best.get("treinador"),  # the game's ribbon: not every pick has it
-            "profit": f"lucro ~{money(best['lucro'])}{unsure}", "tags": tags(best), "more": len(picks) - 1, "tip": grid}
+            "profit": f"lucro ~{money(best['lucro'])}{unsure}", "tags": tags(best), "more": len(picks) - 1, "tip": grid,
+            "by_pos": by_pos}
 
 
 def sponsor_view(sponsors: dict | None) -> dict:

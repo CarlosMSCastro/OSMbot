@@ -2,6 +2,12 @@
 
 Entradas mais recentes primeiro. Cada sessão: o que se fez · o que ficou por fazer · próximo passo.
 
+## 2026-11-30 — Faixa SALE: 5 no hover, lista por posição ao clicar (PT-LA-02-0095-N)
+- **Dono:** no hover dos "SALE" mostrar uns 5 em vez de 3, e filtros por posição.
+- **Feito (`THEORY.md` §7.7):** o painel guarda até 40 (`engine.SALE_LIST`); `view.sale_view` dá 5 no hover (`SALE_HOVER`) com "+N · clica para ver todos e filtrar por posição" e `by_pos` (Todos/GR/DEF/MED/ATA, só as que têm algum); `window.SaleList`: clique na faixa → caixa com botões por posição e a tabela (fecha ao clicar fora). Um hover não aceita cliques, por isso os filtros ficam no clique. 1 teste novo; 668 testes; pyflakes sem nada novo; caixa montada offscreen.
+- **Versão 0.22.1 (pedido do dono):** `pyproject`, `__init__`, `CHANGELOG`, `dist/release-notes-v0.22.1.md`.
+- **Por fazer:** ver na janela a sério (só com o bot reiniciado).
+
 ## 2026-11-29 — −56 boss coins em amigáveis; por omissão 1 amigável (DESKTOP-KAM70RR)
 - **Dono:** "porque aparece −56 coins em amigáveis?" **Resposta:** 14 amigáveis × 4 às 22:02, no fim do Intense Friendlies (Sloga 2, Septemvri 8, Imishli 2, Neman 2). O Septemvri (clube novo) não tinha número guardado → 4 por omissão, 8 no evento; os que só caberiam depois do evento jogam-se todos até 1 h antes do fim. Os relatórios dos amigáveis do Septemvri dizem que jogou sem 11 titulares.
 - **Feito (D-124; `THEORY.md` §6):** por omissão 1 amigável por jornada (2 num evento). `settings.FRIENDLIES_DEFAULT = 1`; testes da distribuição fixos a 4; 665 testes.

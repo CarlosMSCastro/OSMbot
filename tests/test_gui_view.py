@@ -358,12 +358,29 @@ def test_the_sale_line_shows_the_best_and_the_three_on_hover():
     theirs = sale_view({"sale": {"picks": [{**deal, "treinador": True}], "certo": True}})  # a manager's (owner, 2026-11-25)
     assert not theirs["sale"] and theirs["tags"] == ["treinador"]
     rows = sale["tip"]["rows"]
-    assert rows[0][0][-1] == "reforço (> T1 79) · pechincha" and rows[1][0][-1] == "" and not sale["tip"]["foot"]
+    assert rows[0][0][-1] == "reforço (> T1 79) · pechincha" and rows[1][0][-1] == "" and sale["tip"]["foot"] == "clica para filtrar por posição"
     assert rows[0][0][5] == "1,1×" and sale["tip"]["columns"][5][0] == "× valor"  # price against value, with a comma
     winger = sale_view({"sale": {"picks": [{**pick, "especifica": 8}], "certo": True}})  # EE, not MED (owner, 2026-10-20)
     assert winger["player"] == "EE 85 · S1" and winger["tip"]["rows"][0][0][0] == "EE"
     unsure = sale_view({"sale": {"picks": [deal], "certo": False}})
-    assert unsure["profit"] == "lucro ~9 M?" and unsure["tip"]["foot"] == "? = esta liga não vendeu ao máximo nos últimos 3 dias"
+    assert unsure["profit"] == "lucro ~9 M?"
+    assert unsure["tip"]["foot"] == "? = esta liga não vendeu ao máximo nos últimos 3 dias · clica para filtrar por posição"
+
+
+def test_the_sale_hover_shows_five_and_the_click_all_by_position():  # owner, 2026-11-30
+    from osmbot.gui.view import sale_view
+
+    def pick(name: str, pos: str) -> dict:
+        return {"pos": pos, "rating": 80, "nome": name, "idade": 25, "preco": 10_000_000, "razao": 1.2,
+                "lucro": 5_000_000, "reforco": False, "fraco": None, "pechincha": False}
+
+    picks = [pick(f"P{i}", "DEF" if i % 2 else "ATA") for i in range(7)] + [pick("G", "GR")]
+    sale = sale_view({"sale": {"picks": picks, "certo": True}})
+    assert [row[0][2] for row in sale["tip"]["rows"]] == ["P0", "P1", "P2", "P3", "P4"]
+    assert sale["tip"]["foot"] == "+3 · clica para ver todos e filtrar por posição"
+    assert list(sale["by_pos"]) == ["Todos", "GR", "DEF", "ATA"]  # no MED: none on sale
+    assert len(sale["by_pos"]["Todos"]["rows"]) == 8 and [r[0][2] for r in sale["by_pos"]["GR"]["rows"]] == ["G"]
+    assert [r[0][2] for r in sale["by_pos"]["DEF"]["rows"]] == ["P1", "P3", "P5"]
 
 
 def test_squad_hover_is_the_table_by_value():

@@ -193,6 +193,9 @@ def depth_gaps(players: list[dict], listed: set[int], places: dict[int, int] | N
     return {pos: f"{POSITIONS[pos]} sem suplente" for pos in sorted(needed - {None}, reverse=True) if not covered(pos)}
 
 
+SALE_LIST = 40  # how many the club's card keeps: 5 on hover, all by position on click (owner, 2026-11-30)
+
+
 def sale_picks(market: list[dict], players: list[dict], money: float, count: int = 3,
                places: dict[int, int] | None = None, rounds_left: int | None = None) -> list[dict]:
     """The game's players worth buying now (THEORY.md 7.7, owner 2026-10-15): to sell again at once, those valued

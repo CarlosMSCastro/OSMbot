@@ -195,7 +195,10 @@ def collect(client, only: str | None = None) -> dict:
 
             played = club.get("round")
             left = played[1] - played[0] if played else None
-            club["sale"] = {"picks": sale_picks(market, players, budget, places=club.get("places"), rounds_left=left),
+            from osmbot.transfers.engine import SALE_LIST
+
+            club["sale"] = {"picks": sale_picks(market, players, budget, count=SALE_LIST, places=club.get("places"),
+                                                rounds_left=left),
                             "certo": league_sells_at_max(client, team["leagueId"])}
             notes = [idle_money(market, players, budget, left, club.get("places")),
                      decisive_match(club.get("next"), _boosts_due(club.get("prep") or {}), club.get("strength"))]

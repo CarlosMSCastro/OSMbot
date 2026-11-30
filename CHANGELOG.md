@@ -4,6 +4,13 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-PT/1.1.0/); 
 
 Este ficheiro é o **histórico de versões, para quem lê o repo**. O diário interno de cada sessão de trabalho está em [`docs/WORKLOG.md`](docs/WORKLOG.md).
 
+## [0.22.1] — 2026-11-30
+
+A faixa azul das compras mostra mais jogadores e deixa filtrar por posição.
+
+### Alterado
+- **Compras no cartão:** ao passar o rato na faixa azul aparecem as **5** melhores (antes 3). **Ao clicar** abre-se a lista toda (até 40), com botões Todos · GR · DEF · MED · ATA e quantos há em cada um. Só aparecem as posições com algum à venda. Fecha ao clicar fora.
+
 ## [0.22.0] — 2026-11-29
 
 Estágio e treino secreto à última hora quando acendes a luz no pré-jogo, a bandeira do país de cada liga no cartão, e 1 amigável por omissão.
