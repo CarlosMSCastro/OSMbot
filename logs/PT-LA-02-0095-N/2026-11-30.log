@@ -130,3 +130,43 @@
 2026-11-30 09:09:43  ! FK Imishli : 1 slot(s) de venda livre(s) (3/4)
 2026-11-30 09:09:43  ! Neman Grodno: 2 slot(s) de venda livre(s) (2/4)
 2026-11-30 09:10:40  Loja: vídeo 1
+2026-11-30 09:12:01  Loja: vídeo 2
+2026-11-30 09:13:58  Loja: vídeo 3
+2026-11-30 09:15:30  Loja: vídeo 4
+2026-11-30 09:16:59  Loja: vídeo 5
+2026-11-30 09:18:58  Loja: vídeo 6
+2026-11-30 09:20:08  Boss coins: +1 antes de o bot ligar (saldo 3 485 → 3 486); não contam
+2026-11-30 09:20:34  Loja: vídeo 7
+2026-11-30 09:21:53  Parado
+2026-11-30 09:21:53  Resumo: Desde o arranque (0h12): salto +7 boss coins · vídeos: loja 7 · treino 0 (encurtadas 0 h) · dinheiro 0 · treinos: 0 recolhidos, 0 postos · estádio 0 · patrocinadores 0 · recompensas: início 0, missões 0, vídeos acumulados 0 · pré-jogo: amigáveis 0, análises 0
+2026-11-30 09:21:57  Bot ligado · o PC não adormece
+2026-11-30 09:22:07  FK Sloga Meridian: 0 para recolher
+2026-11-30 09:22:07  Septemvri Sofia: 0 para recolher
+2026-11-30 09:22:07  FK Imishli : 0 para recolher
+2026-11-30 09:22:07  Neman Grodno: 0 para recolher
+2026-11-30 09:22:09  FK Sloga Meridian: 0 treino(s) a iniciar
+2026-11-30 09:22:09  Septemvri Sofia: 0 treino(s) a iniciar
+2026-11-30 09:22:09  FK Imishli : 0 treino(s) a iniciar
+2026-11-30 09:22:09  Neman Grodno: 0 treino(s) a iniciar
+2026-11-30 09:22:11  ! FK Sloga Meridian: 2 slot(s) de venda livre(s) (2/4)
+2026-11-30 09:22:11  ! Septemvri Sofia: 3 slot(s) de venda livre(s) (1/4)
+2026-11-30 09:22:11  ! FK Imishli : 1 slot(s) de venda livre(s) (3/4)
+2026-11-30 09:22:11  ! Neman Grodno: 2 slot(s) de venda livre(s) (2/4)
+2026-11-30 09:22:20  Análise de outro clube: resposta do jogo (400): {"message": "The request is invalid.", "modelState": {"spyInstructionResultTeamOnSecretTraining": ["You can't analyse the opponent, because the opponent has scheduled a Secret [apagado]
+2026-11-30 09:22:20  ! Análise de outro clube: o jogo recusou (Septemvri Sofia → Ludogorets Razgrad, 400); volto a tentar na próxima jornada
+2026-11-30 09:22:20  Análise de outro clube: resposta do jogo (400): {"message": "The request is invalid.", "modelState": {"spyInstructionResultTeamOnSecretTraining": ["You can't analyse the opponent, because the opponent has scheduled a Secret [apagado]
+2026-11-30 09:22:20  ! Análise de outro clube: o jogo recusou (Neman Grodno → BK Maxline Vitebsk, 400); volto a tentar na próxima jornada
+2026-11-30 09:22:58  Loja: vídeo 1
+2026-11-30 09:24:06  Lista de transferências: Foulon (FK Sloga Meridian) à venda por 6,1 M (100% do máximo ≈ 6,1 M)
+2026-11-30 09:24:06  Compra: Foulon (FK Sloga Meridian) comprado por 3,71 M (1,52 × o valor), de Royal Antwerp FC
+2026-11-30 09:24:06  Treino: vídeo 1 (Septemvri Sofia, GR)
+2026-11-30 09:24:57  Compra: T. Cardozo (FK Sloga Meridian) comprado por 4,93 M (1,32 × o valor), de Belgrano
+2026-11-30 09:25:10  Lista de transferências: Fofana (FK Sloga Meridian) à venda por 8,76 M (100% do máximo ≈ 8,76 M)
+2026-11-30 09:26:40  Treino: vídeo 2 (Septemvri Sofia, DEF)
+2026-11-30 09:27:01  Lista de transferências: Liberal (Septemvri Sofia) à venda por 2,97 M (100% do máximo ≈ 2,97 M)
+2026-11-30 09:27:01  Lista de transferências: P. Gospodinov (Septemvri Sofia) à venda por 2,26 M (100% do máximo ≈ 2,26 M)
+2026-11-30 09:27:01  Lista de transferências: Dobrev (Septemvri Sofia) à venda por 1,7 M (100% do máximo ≈ 1,7 M)
+2026-11-30 09:27:52  Compra: Angeliño (Septemvri Sofia) comprado por 5,94 M (1,67 × o valor), de Deportivo La Coruña
+2026-11-30 09:29:06  Compra: Audero (Septemvri Sofia) comprado por 2,71 M (1,36 × o valor), de Rayo Vallecano
+2026-11-30 09:29:29  Vídeos: erro (training_ads: o tempo do treino não baixou); volto a tentar
+2026-11-30 09:29:30  Próxima verificação: vídeo de treino volta a tentar em 0h09 · treino acaba em 0h33 · loja reabre em 0h39 · estádio acaba em 2h33 · depósito na poupança em 9h57 · depósito na poupança em 10h00 · depósito na poupança em 10h01 · depósito na poupança em 10h50 · dinheiro reabre em 14h30 · vídeos acumulados reabrem em 14h30 · novo dia em 18h30

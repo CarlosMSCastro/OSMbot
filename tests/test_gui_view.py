@@ -358,29 +358,46 @@ def test_the_sale_line_shows_the_best_and_the_three_on_hover():
     theirs = sale_view({"sale": {"picks": [{**deal, "treinador": True}], "certo": True}})  # a manager's (owner, 2026-11-25)
     assert not theirs["sale"] and theirs["tags"] == ["treinador"]
     rows = sale["tip"]["rows"]
-    assert rows[0][0][-1] == "reforço (> T1 79) · pechincha" and rows[1][0][-1] == "" and sale["tip"]["foot"] == "clica para filtrar por posição"
+    assert rows[0][0][-1] == "reforço (> T1 79) · pechincha" and rows[1][0][-1] == "" and sale["tip"]["foot"] == "clica para ver o mercado: 2 que cabem no dinheiro"
     assert rows[0][0][5] == "1,1×" and sale["tip"]["columns"][5][0] == "× valor"  # price against value, with a comma
     winger = sale_view({"sale": {"picks": [{**pick, "especifica": 8}], "certo": True}})  # EE, not MED (owner, 2026-10-20)
     assert winger["player"] == "EE 85 · S1" and winger["tip"]["rows"][0][0][0] == "EE"
     unsure = sale_view({"sale": {"picks": [deal], "certo": False}})
     assert unsure["profit"] == "lucro ~9 M?"
-    assert unsure["tip"]["foot"] == "? = esta liga não vendeu ao máximo nos últimos 3 dias · clica para filtrar por posição"
+    assert unsure["tip"]["foot"] == "? = esta liga não vendeu ao máximo nos últimos 3 dias · clica para ver o mercado: 1 que cabem no dinheiro"
 
 
-def test_the_sale_hover_shows_five_and_the_click_all_by_position():  # owner, 2026-11-30
+def test_the_sale_hover_shows_five_and_the_click_the_market_by_position():  # owner, 2026-11-30
     from osmbot.gui.view import sale_view
 
-    def pick(name: str, pos: str) -> dict:
-        return {"pos": pos, "rating": 80, "nome": name, "idade": 25, "preco": 10_000_000, "razao": 1.2,
+    def pick(name: str, pos: str, player: int) -> dict:
+        return {"pos": pos, "rating": 80, "nome": name, "idade": 25, "preco": 10_000_000, "razao": 1.3, "jogador": player,
                 "lucro": 5_000_000, "reforco": False, "fraco": None, "pechincha": False}
 
-    picks = [pick(f"P{i}", "DEF" if i % 2 else "ATA") for i in range(7)] + [pick("G", "GR")]
-    sale = sale_view({"sale": {"picks": picks, "certo": True}})
+    picks = [pick(f"P{i}", "DEF" if i % 2 else "ATA", i) for i in range(7)] + [{**pick("G", "GR", 9), "reforco": True, "fraco": "F 77"}]
+    market = [{k: v for k, v in p.items() if k not in ("reforco", "fraco", "pechincha")} for p in picks]
+    market += [{**market[0], "nome": "M", "pos": "MED", "jogador": 20, "razao": 1.1},
+               {**market[0], "nome": "T", "pos": "MED", "jogador": 21, "treinador": True}]
+    sale = sale_view({"sale": {"picks": picks, "mercado": market, "certo": True}})
     assert [row[0][2] for row in sale["tip"]["rows"]] == ["P0", "P1", "P2", "P3", "P4"]
-    assert sale["tip"]["foot"] == "+3 · clica para ver todos e filtrar por posição"
-    assert list(sale["by_pos"]) == ["Todos", "GR", "DEF", "ATA"]  # no MED: none on sale
-    assert len(sale["by_pos"]["Todos"]["rows"]) == 8 and [r[0][2] for r in sale["by_pos"]["GR"]["rows"]] == ["G"]
-    assert [r[0][2] for r in sale["by_pos"]["DEF"]["rows"]] == ["P1", "P3", "P5"]
+    assert sale["tip"]["foot"] == "+3 · clica para ver o mercado: 10 que cabem no dinheiro"
+    assert list(sale["by_pos"]) == ["Todos", "GR", "DEF", "MED", "ATA"]
+    assert len(sale["by_pos"]["Todos"]["rows"]) == 10
+    assert sale["by_pos"]["GR"]["rows"][0][0][-1] == "reforço (> F 77)"  # the rule's marks kept
+    assert [(r[0][2], r[0][-1]) for r in sale["by_pos"]["MED"]["rows"]] == [("M", "pechincha"), ("T", "treinador")]
+
+
+def test_market_rows_are_every_affordable_listing_but_the_clubs_own():
+    from osmbot.transfers.engine import market_rows
+
+    def item(listing: int, player: int, price: float, value: float, user: int | None = None) -> dict:
+        return {"id": listing, "price": price, "player": {"id": player, "name": f"J{player}", "position": 3, "value": value,
+                                                          "statDef": 80, "age": 25}, "team": {"userId": user}}
+
+    market = [item(1, 1, 9e6, 3e6), item(2, 2, 5e6, 4e6, user=7), item(3, 3, 20e6, 10e6), item(4, 4, 4e6, 4e6)]
+    rows = market_rows(market, [{"id": 4}], money=10e6)
+    assert [r["nome"] for r in rows] == ["J2", "J1"]  # J3 too dear, J4 ours; cheapest against value first
+    assert rows[0]["treinador"] and rows[0]["lucro"] > 0 > rows[1]["lucro"]  # 3× its value: a loss, still shown
 
 
 def test_squad_hover_is_the_table_by_value():

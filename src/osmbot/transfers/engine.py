@@ -193,7 +193,15 @@ def depth_gaps(players: list[dict], listed: set[int], places: dict[int, int] | N
     return {pos: f"{POSITIONS[pos]} sem suplente" for pos in sorted(needed - {None}, reverse=True) if not covered(pos)}
 
 
-SALE_LIST = 40  # how many the club's card keeps: 5 on hover, all by position on click (owner, 2026-11-30)
+def market_rows(market: list[dict], players: list[dict], money: float) -> list[dict]:
+    """The whole transfer list the club can pay for, to look through on the card (owner, 2026-11-30: "explorar o
+    mercado"): the game's and the managers' listings at any price against their value, never the club's own, cheapest
+    against their value first; each with its resale profit, as the picks."""
+    squad = {p["id"] for p in players}
+    rows = [{**row, "lucro": resale(row["valor"]) - row["preco"]}
+            for row in sale_rows(market, ratio=float("inf"), managers=True).values()
+            if row["preco"] <= money and row["jogador"] not in squad]
+    return sorted(rows, key=lambda r: (r["razao"], -r["lucro"]))
 
 
 def sale_picks(market: list[dict], players: list[dict], money: float, count: int = 3,

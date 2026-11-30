@@ -332,3 +332,13 @@
 {"t":1796029539,"tipo":"treino","ok":false,"clube":"Septemvri Sofia","jogador":"N. Krastev","erro":"o tempo do treino não baixou"}
 {"t":1796029754,"tipo":"loja","ok":true,"coins":1}
 {"t":1796029840,"tipo":"loja","ok":true,"coins":1}
+{"t":1796029922,"tipo":"loja","ok":true,"coins":1}
+{"t":1796030039,"tipo":"loja","ok":true,"coins":1}
+{"t":1796030131,"tipo":"loja","ok":true,"coins":1}
+{"t":1796030219,"tipo":"loja","ok":true,"coins":1}
+{"t":1796030339,"tipo":"loja","ok":true,"coins":1}
+{"t":1796030434,"tipo":"loja","ok":true,"coins":1}
+{"t":1796030578,"tipo":"loja","ok":true,"coins":1}
+{"t":1796030647,"tipo":"treino","ok":true,"clube":"Septemvri Sofia","jogador":"N. Krastev"}
+{"t":1796030800,"tipo":"treino","ok":true,"clube":"Septemvri Sofia","jogador":"M. Hristov"}
+{"t":1796030969,"tipo":"treino","ok":false,"clube":"Septemvri Sofia","jogador":"J. Martínez","erro":"o tempo do treino não baixou"}

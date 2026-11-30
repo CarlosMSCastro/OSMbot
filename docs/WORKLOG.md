@@ -4,8 +4,9 @@ Entradas mais recentes primeiro. Cada sessão: o que se fez · o que ficou por f
 
 ## 2026-11-30 — Faixa SALE: 5 no hover, lista por posição ao clicar (PT-LA-02-0095-N)
 - **Dono:** no hover dos "SALE" mostrar uns 5 em vez de 3, e filtros por posição.
-- **Feito (`THEORY.md` §7.7):** o painel guarda até 40 (`engine.SALE_LIST`); `view.sale_view` dá 5 no hover (`SALE_HOVER`) com "+N · clica para ver todos e filtrar por posição" e `by_pos` (Todos/GR/DEF/MED/ATA, só as que têm algum); `window.SaleList`: clique na faixa → caixa com botões por posição e a tabela (fecha ao clicar fora). Um hover não aceita cliques, por isso os filtros ficam no clique. 1 teste novo; 668 testes; pyflakes sem nada novo; caixa montada offscreen.
-- **Versão 0.22.1 (pedido do dono):** `pyproject`, `__init__`, `CHANGELOG`, `dist/release-notes-v0.22.1.md`.
+- **Feito (`THEORY.md` §7.7):** o painel guardava até 40 (`engine.SALE_LIST`, já retirado, ver abaixo); `view.sale_view` dá 5 no hover (`SALE_HOVER`) com "+N · clica para ver todos e filtrar por posição" e `by_pos` (Todos/GR/DEF/MED/ATA, só as que têm algum); `window.SaleList`: clique na faixa → caixa com botões por posição e a tabela (fecha ao clicar fora). Um hover não aceita cliques, por isso os filtros ficam no clique. 1 teste novo; 668 testes; pyflakes sem nada novo; caixa montada offscreen.
+- **Dono: "+0 num, +39 noutro"; no FK Sloga só 5, 4 deles GR.** Lido (só GET): o "+39" era o teto de 40; no Sloga (9,7 M) nada chega à revenda (valor ≥ 10 M) e o reforço da baliza compara com o 2.º GR (77), daí 4 GR. O "+0" não se reproduziu (o código não o escreve). **Feito:** o clique passa a mostrar o mercado todo que cabe no dinheiro (`engine.market_rows`, `club["sale"]["mercado"]`), com as marcas da regra; sem teto nas sugestões (sai `SALE_LIST`). Ao vivo: Sloga 22 no mercado (8 GR, 4 DEF, 6 MED, 4 ATA). 669 testes.
+- **Versão 0.22.1 (pedido do dono, já commitada):** 5 no hover e lista por posição. **Versão 0.22.2:** o mercado ao clicar; `pyproject`, `__init__`, `CHANGELOG`, `dist/release-notes-v0.22.2.md`.
 - **Por fazer:** ver na janela a sério (só com o bot reiniciado).
 
 ## 2026-11-29 — −56 boss coins em amigáveis; por omissão 1 amigável (DESKTOP-KAM70RR)

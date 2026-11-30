@@ -4,6 +4,14 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-PT/1.1.0/); 
 
 Este ficheiro é o **histórico de versões, para quem lê o repo**. O diário interno de cada sessão de trabalho está em [`docs/WORKLOG.md`](docs/WORKLOG.md).
 
+## [0.22.2] — 2026-11-30
+
+Ao clicar na faixa azul das compras vês o mercado todo que cabe no dinheiro, por posição, e não só as sugestões.
+
+### Alterado
+- **Mercado no cartão:** o clique na faixa azul abre **todos os jogadores à venda que cabem no dinheiro** (conta + poupança; do jogo e de treinadores, nunca os teus), os mais baratos face ao valor primeiro, com os filtros Todos · GR · DEF · MED · ATA. As sugestões da regra continuam marcadas na linha (reforço, suplente, pechincha, treinador). Antes só mostrava as sugestões, que num clube com pouco dinheiro podiam ser 5, quase todas guarda-redes.
+- **Número de sugestões:** o "+N" no canto da faixa passa a ser o número real (antes parava em +39).
+
 ## [0.22.1] — 2026-11-30
 
 A faixa azul das compras mostra mais jogadores e deixa filtrar por posição.

@@ -705,3 +705,10 @@
 {"t":1795799932,"saldo":3429,"antes":3427,"diferenca":2,"partes":{"vídeos da loja":3,"transferências":-1},"jogadores":["Emiliano Martínez"]}
 {"t":1795800472,"saldo":3434,"antes":3429,"diferenca":5,"partes":{"vídeos da loja":5}}
 {"t":1796029397,"saldo":3479,"antes":3474,"diferenca":5,"partes":{"recompensas":5}}
+{"t":1796029948,"saldo":3482,"antes":3480,"diferenca":2,"partes":{"vídeos da loja":2}}
+{"t":1796030128,"saldo":3483,"antes":3482,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1796030308,"saldo":3485,"antes":3483,"diferenca":2,"partes":{"vídeos da loja":2}}
+{"t":1796030489,"saldo":3487,"antes":3486,"diferenca":1,"partes":{"vídeos da loja":2,"fora do bot":-1}}
+{"t":1796030698,"saldo":3486,"antes":3487,"diferenca":-1,"partes":{"vídeos da loja":1,"transferências":-2},"jogadores":["Foulon","T. Cardozo"]}
+{"t":1796030878,"saldo":3485,"antes":3486,"diferenca":-1,"partes":{"transferências":-1},"jogadores":["Angeliño"]}
+{"t":1796030971,"saldo":3484,"antes":3485,"diferenca":-1,"partes":{"transferências":-1},"jogadores":["Audero"]}
