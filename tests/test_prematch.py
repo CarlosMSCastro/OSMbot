@@ -10,6 +10,15 @@ def _no_scouting(monkeypatch):
     own tests (test_scouting.py)."""
     monkeypatch.setattr(prematch, "_scout", lambda *args, **kwargs: (0, None))
 
+
+@pytest.fixture(autouse=True)
+def _four_friendlies(monkeypatch):
+    """These tests were written with 4 friendlies a round (the old default): the spreading over the day is the same
+    with any number. The default itself (1, D-124) is tested in test_settings.py."""
+    from osmbot import settings
+
+    monkeypatch.setattr(settings, "FRIENDLIES_DEFAULT", 4)
+
 TEAM = {"id": 1, "name": "Club"}
 LEAGUE = "leagues/9"
 BASE = f"{LEAGUE}/teams/1"

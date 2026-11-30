@@ -4,7 +4,7 @@ from __future__ import annotations
 LEAD = 4 * 3600  # act only when the match is this close: before that the owner may still do it himself (owner, 2026-10-08)
 ANALYSIS_LEAD = 2 * 3600  # the bot analyses the opponent only this close, when the owner has not (owner, 2026-10-29)
 FRIENDLY_STEP = 7  # matchpreparation step "Play 1 Friendly"
-FRIENDLIES_PER_MATCH = 4  # owner, 2026-10-11: 4 friendlies before each match (THEORY.md section 6)
+FRIENDLIES_PER_MATCH = 4  # the tests' count (the real one always comes from settings.friendlies: by default 1, D-124); owner, 2026-10-11 (THEORY.md section 6)
 # Spread over the day (owner, 2026-10-12): the k-th is due this long before the match, evenly from the first to the
 # last: 4 give 16/12/8/4 h; in an event, twice the club's number from 16 to 2 h (8 give 16/14/.../2 h) [S] (D-120)
 FIRST_FRIENDLY, LAST_FRIENDLY, LAST_EVENT_FRIENDLY = 16 * 3600, 4 * 3600, 2 * 3600

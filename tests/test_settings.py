@@ -11,8 +11,8 @@ def test_everything_is_on_until_a_switch_is_turned_off():
 
 
 def test_the_friendlies_are_a_number_and_the_old_tick_still_reads():
-    assert settings.friendlies({}, "1_9") == 4  # nothing saved: 4, as before
-    assert settings.friendlies(settings.with_club({}, "1_9", automation="amigavel", on=True), "1_9") == 4
+    assert settings.friendlies({}, "1_9") == 1  # nothing saved (a new club): 1 (owner, 2026-11-29, D-124; was 4)
+    assert settings.friendlies(settings.with_club({}, "1_9", automation="amigavel", on=True), "1_9") == 1
     off = settings.with_club({}, "1_9", automation="amigavel", on=False)
     assert settings.friendlies(off, "1_9") == 0 and not settings.allowed(off, "1_9", "amigavel")
     six = settings.with_club({}, "1_9", automation="amigavel", on=6)

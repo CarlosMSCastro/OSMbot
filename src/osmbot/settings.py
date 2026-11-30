@@ -34,7 +34,7 @@ ACCOUNT = {
     "inventario": "Usar os itens que vão expirar",
 }
 FRIENDLIES = "amigavel"  # not a tick but a number: friendlies per round, 0 to 8 (owner, 2026-11-24, D-120)
-FRIENDLIES_DEFAULT, FRIENDLIES_MAX = 4, 8
+FRIENDLIES_DEFAULT, FRIENDLIES_MAX = 1, 8  # by default 1 a round (owner, 2026-11-29, D-124)
 CAP = "teto_boss_coins_dia"  # in "conta": the most boss coins the bot spends a day (0 or missing: no ceiling)
 
 
@@ -67,7 +67,7 @@ def allowed(clubs: dict, key: str, automation: str | None = None) -> bool:
 
 def friendlies(clubs: dict, key: str) -> int:
     """How many friendlies a round the bot plays in the club (its own count, before an event doubles it): 0 to 8.
-    The old tick still reads: off is 0, on is 4 (D-120). Not counting whether the club is active."""
+    The old tick still reads: off is 0, on is the default, 1 (D-120, D-124). Not counting whether the club is active."""
     value = ((clubs.get(key) or {}).get("automacoes") or {}).get(FRIENDLIES, True)
     if value is False:
         return 0

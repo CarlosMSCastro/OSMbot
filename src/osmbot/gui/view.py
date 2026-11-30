@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from datetime import date, datetime, timedelta
 
+from osmbot.countries import country
 from osmbot.board.timeline import future_view, past_view
 from osmbot.events.calendar import BEGINS, effect_text, span_of
 from osmbot.game.ads import MAX_PER_BURST, MAX_TRAINING_VIDEOS, VIDEO_SAVES
@@ -567,6 +568,7 @@ def club_view(club: dict, now: float, shortened: dict | None = None) -> dict:
 
     return {"name": club["name"], "key": club.get("key"), "logo": club.get("logo"), "logo_key": club.get("logo_key") or club["name"],
             "competition": "winners" if club.get("winners") else None,  # its emblem by the name (owner, 2026-11-09)
+            "country": country(club.get("league_name")),  # the small flag before the place (owner, 2026-11-29)
             "subtitle": subtitle, "facts": facts, "alert": alert, "alerts": alerts, "alerts_tips": alerts_tips, "header": header, "round": round_text, "fixtures": fixtures_view(club.get("fixtures") or [], round_text, cup_word), "cup_line": cup_line, "match": match, "prep_title": prep_title,
             "money": _money(total), "sales": sales, "sponsors": sponsor_row, "squad": squad_view(club.get("value"), club.get("value_table")),
             "stadium": {"still": still, "moving": moving},

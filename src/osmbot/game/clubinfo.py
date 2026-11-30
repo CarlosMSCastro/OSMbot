@@ -516,6 +516,7 @@ def club_extra(client, team: dict, base: str, players: list[dict], slot, market:
     return {
         "team_id": team["id"], "week": week, "logo": logo, "logo_key": team.get("baseId") or str(team["id"]),
         "winners": winners, "group": group,
+        "league_name": None if winners else got[0][1].get("name"),  # a country's league is named after it (the card's flag)
         "next": upcoming, "places": places(tactic),  # the formation's places, for the buying card
         "cup": cup, "round": league_round(matches, team["id"], week),
         "fixtures": season_fixtures(matches, teams, rounds, team["id"], week,

@@ -883,3 +883,163 @@
 {"t":1795641765,"saldo":3355,"antes":3359,"diferenca":-4,"partes":{"transferências":-4},"jogadores":["Bouchama","Carreras"]}
 {"t":1795642125,"saldo":3354,"antes":3355,"diferenca":-1,"partes":{"transferências":-1},"jogadores":["Saliba"]}
 {"t":1795642486,"saldo":3351,"antes":3354,"diferenca":-3,"partes":{"fora do bot":-3}}
+{"t":1795643167,"saldo":3352,"antes":3351,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795643271,"saldo":3353,"antes":3352,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795643346,"saldo":3354,"antes":3353,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795643542,"saldo":3356,"antes":3354,"diferenca":2,"partes":{"vídeos da loja":2}}
+{"t":1795644572,"saldo":3357,"antes":3356,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795644657,"saldo":3358,"antes":3357,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795644832,"saldo":3359,"antes":3358,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795644917,"saldo":3360,"antes":3359,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795646814,"saldo":3361,"antes":3360,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795647901,"saldo":3365,"antes":3361,"diferenca":4,"partes":{"vídeos da loja":4}}
+{"t":1795650183,"saldo":3369,"antes":3365,"diferenca":4,"partes":{"vídeos da loja":4}}
+{"t":1795651607,"saldo":3372,"antes":3369,"diferenca":3,"partes":{"fora do bot":3}}
+{"t":1795653828,"saldo":3373,"antes":3372,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795654589,"saldo":3381,"antes":3373,"diferenca":8,"partes":{"vídeos da loja":8}}
+{"t":1795727784,"saldo":3403,"antes":3402,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795728577,"saldo":3409,"antes":3403,"diferenca":6,"partes":{"vídeos da loja":6}}
+{"t":1795728694,"saldo":3411,"antes":3409,"diferenca":2,"partes":{"vídeos da loja":2}}
+{"t":1795733976,"saldo":3419,"antes":3411,"diferenca":8,"partes":{"vídeos da loja":8}}
+{"t":1795734056,"saldo":3420,"antes":3419,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795737577,"saldo":3426,"antes":3420,"diferenca":6,"partes":{"vídeos da loja":6}}
+{"t":1795737883,"saldo":3429,"antes":3426,"diferenca":3,"partes":{"vídeos da loja":3}}
+{"t":1795738120,"saldo":3432,"antes":3429,"diferenca":3,"partes":{"fora do bot":3}}
+{"t":1795741176,"saldo":3436,"antes":3432,"diferenca":4,"partes":{"vídeos da loja":4}}
+{"t":1795741735,"saldo":3441,"antes":3436,"diferenca":5,"partes":{"vídeos da loja":5}}
+{"t":1795744464,"saldo":3442,"antes":3441,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795744578,"saldo":3443,"antes":3442,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795745855,"saldo":3420,"antes":3443,"diferenca":-23,"partes":{"fora do bot":-23}}
+{"t":1795808112,"saldo":3435,"antes":3434,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795808292,"saldo":3437,"antes":3435,"diferenca":2,"partes":{"vídeos da loja":2}}
+{"t":1795808472,"saldo":3439,"antes":3437,"diferenca":2,"partes":{"vídeos da loja":2}}
+{"t":1795808653,"saldo":3441,"antes":3439,"diferenca":2,"partes":{"vídeos da loja":2}}
+{"t":1795808832,"saldo":3443,"antes":3441,"diferenca":2,"partes":{"vídeos da loja":2}}
+{"t":1795811744,"saldo":3444,"antes":3443,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795814037,"saldo":3446,"antes":3444,"diferenca":2,"partes":{"vídeos da loja":2}}
+{"t":1795814658,"saldo":3452,"antes":3446,"diferenca":6,"partes":{"vídeos da loja":6}}
+{"t":1795815456,"saldo":3453,"antes":3452,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795818246,"saldo":3460,"antes":3453,"diferenca":7,"partes":{"vídeos da loja":7}}
+{"t":1795818343,"saldo":3461,"antes":3460,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795819096,"saldo":3462,"antes":3461,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795821349,"saldo":3463,"antes":3462,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795821973,"saldo":3468,"antes":3463,"diferenca":5,"partes":{"vídeos da loja":5}}
+{"t":1795822163,"saldo":3470,"antes":3468,"diferenca":2,"partes":{"vídeos da loja":2}}
+{"t":1795822758,"saldo":3471,"antes":3470,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795823051,"saldo":3470,"antes":3471,"diferenca":-1,"partes":{"transferências":-1},"jogadores":["Vicente"]}
+{"t":1795824342,"saldo":3473,"antes":3470,"diferenca":3,"partes":{"fora do bot":3}}
+{"t":1795825006,"saldo":3474,"antes":3473,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795826112,"saldo":3477,"antes":3474,"diferenca":3,"partes":{"vídeos da loja":3}}
+{"t":1795826632,"saldo":3482,"antes":3477,"diferenca":5,"partes":{"vídeos da loja":5}}
+{"t":1795828720,"saldo":3483,"antes":3482,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795829570,"saldo":3484,"antes":3483,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795831513,"saldo":3491,"antes":3484,"diferenca":7,"partes":{"vídeos da loja":7}}
+{"t":1795832412,"saldo":3492,"antes":3491,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795833223,"saldo":3493,"antes":3492,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795834313,"saldo":3494,"antes":3493,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795834519,"saldo":3496,"antes":3494,"diferenca":2,"partes":{"vídeos da loja":2}}
+{"t":1795834642,"saldo":3497,"antes":3496,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795835605,"saldo":3500,"antes":3497,"diferenca":3,"partes":{"vídeos da loja":3}}
+{"t":1795836106,"saldo":3501,"antes":3500,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795836780,"saldo":3497,"antes":3501,"diferenca":-4,"partes":{"amigáveis":-4}}
+{"t":1795836899,"saldo":3498,"antes":3497,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795836944,"saldo":3494,"antes":3498,"diferenca":-4,"partes":{"amigáveis":-4}}
+{"t":1795883672,"saldo":3491,"antes":3494,"diferenca":-3,"partes":{"recompensas":5,"amigáveis":-8}}
+{"t":1795883757,"saldo":3492,"antes":3491,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795883937,"saldo":3493,"antes":3492,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795884117,"saldo":3494,"antes":3493,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795884299,"saldo":3496,"antes":3494,"diferenca":2,"partes":{"vídeos da loja":2}}
+{"t":1795884477,"saldo":3498,"antes":3496,"diferenca":2,"partes":{"vídeos da loja":2}}
+{"t":1795884658,"saldo":3499,"antes":3498,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795884837,"saldo":3500,"antes":3499,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795887185,"saldo":3496,"antes":3500,"diferenca":-4,"partes":{"amigáveis":-4}}
+{"t":1795887311,"saldo":3492,"antes":3496,"diferenca":-4,"partes":{"amigáveis":-4}}
+{"t":1795887465,"saldo":3493,"antes":3492,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795887552,"saldo":3494,"antes":3493,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795887692,"saldo":3495,"antes":3494,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795887805,"saldo":3496,"antes":3495,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795887937,"saldo":3497,"antes":3496,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795888021,"saldo":3498,"antes":3497,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795888170,"saldo":3499,"antes":3498,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795888245,"saldo":3500,"antes":3499,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795888491,"saldo":3501,"antes":3500,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795890310,"saldo":3497,"antes":3501,"diferenca":-4,"partes":{"amigáveis":-4}}
+{"t":1795890947,"saldo":3494,"antes":3497,"diferenca":-3,"partes":{"transferências":-3},"jogadores":["Ziyech","J. Timber","Ivan Kogut"]}
+{"t":1795890957,"saldo":3493,"antes":3494,"diferenca":-1,"partes":{"transferências":-1},"jogadores":["Maina"]}
+{"t":1795891137,"saldo":3489,"antes":3493,"diferenca":-4,"partes":{"transferências":-4},"jogadores":["Dandjinou","R. James"]}
+{"t":1795891318,"saldo":3485,"antes":3489,"diferenca":-4,"partes":{"vídeos da loja":1,"transferências":-5},"jogadores":["Cherki","Kimmich"]}
+{"t":1795891376,"saldo":3486,"antes":3485,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795894017,"saldo":3487,"antes":3486,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795894588,"saldo":3492,"antes":3487,"diferenca":5,"partes":{"vídeos da loja":5}}
+{"t":1795894918,"saldo":3493,"antes":3492,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795895061,"saldo":3495,"antes":3493,"diferenca":2,"partes":{"vídeos da loja":2}}
+{"t":1795895224,"saldo":3491,"antes":3495,"diferenca":-4,"partes":{"amigáveis":-4}}
+{"t":1795899419,"saldo":3498,"antes":3491,"diferenca":7,"partes":{"vídeos da loja":7}}
+{"t":1795899671,"saldo":3500,"antes":3498,"diferenca":2,"partes":{"vídeos da loja":2}}
+{"t":1795902568,"saldo":3527,"antes":3500,"diferenca":27,"partes":{"recompensas":27}}
+{"t":1795903019,"saldo":3531,"antes":3527,"diferenca":4,"partes":{"vídeos da loja":4}}
+{"t":1795903448,"saldo":3536,"antes":3531,"diferenca":5,"partes":{"vídeos da loja":5}}
+{"t":1795905294,"saldo":3541,"antes":3536,"diferenca":5,"partes":{"recompensas":5}}
+{"t":1795906336,"saldo":3542,"antes":3541,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795906618,"saldo":3544,"antes":3542,"diferenca":2,"partes":{"vídeos da loja":2}}
+{"t":1795907519,"saldo":3550,"antes":3544,"diferenca":6,"partes":{"vídeos da loja":6}}
+{"t":1795910038,"saldo":3551,"antes":3550,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795910218,"saldo":3552,"antes":3551,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795910708,"saldo":3555,"antes":3552,"diferenca":3,"partes":{"vídeos da loja":3}}
+{"t":1795911118,"saldo":3558,"antes":3555,"diferenca":3,"partes":{"vídeos da loja":3}}
+{"t":1795911181,"saldo":3559,"antes":3558,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795911751,"saldo":3562,"antes":3559,"diferenca":3,"partes":{"fora do bot":3}}
+{"t":1795955707,"saldo":3548,"antes":3562,"diferenca":-14,"partes":{"amigáveis":-12,"transferências":-2},"jogadores":["Nuñez","Janderson"]}
+{"t":1795955790,"saldo":3547,"antes":3548,"diferenca":-1,"partes":{"transferências":-1},"jogadores":["Fofana","Arthur Melo"]}
+{"t":1795955969,"saldo":3548,"antes":3547,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795956151,"saldo":3547,"antes":3548,"diferenca":-1,"partes":{"transferências":-1},"jogadores":["Burkardt"]}
+{"t":1795956329,"saldo":3546,"antes":3547,"diferenca":-1,"partes":{"transferências":-1},"jogadores":["Mbeumo"]}
+{"t":1795956509,"saldo":3545,"antes":3546,"diferenca":-1,"partes":{"transferências":-1},"jogadores":["Mendes"]}
+{"t":1795956620,"saldo":3525,"antes":3545,"diferenca":-20,"partes":{"amigáveis":-20}}
+{"t":1795957050,"saldo":3527,"antes":3525,"diferenca":2,"partes":{"vídeos da loja":2}}
+{"t":1795957229,"saldo":3530,"antes":3527,"diferenca":3,"partes":{"vídeos da loja":3}}
+{"t":1795957384,"saldo":3532,"antes":3530,"diferenca":2,"partes":{"vídeos da loja":2}}
+{"t":1795959368,"saldo":3528,"antes":3532,"diferenca":-4,"partes":{"amigáveis":-4}}
+{"t":1795959404,"saldo":3529,"antes":3528,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795959559,"saldo":3530,"antes":3529,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795960582,"saldo":3531,"antes":3530,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795960829,"saldo":3532,"antes":3531,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795961009,"saldo":3533,"antes":3532,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795961191,"saldo":3534,"antes":3533,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795962112,"saldo":3537,"antes":3534,"diferenca":3,"partes":{"vídeos da loja":3}}
+{"t":1795963073,"saldo":3538,"antes":3537,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795975427,"saldo":3522,"antes":3538,"diferenca":-16,"partes":{"amigáveis":-16}}
+{"t":1795975698,"saldo":3499,"antes":3522,"diferenca":-23,"partes":{"vídeos da loja":1,"transferências":-24},"jogadores":["Larraz"]}
+{"t":1795975723,"saldo":3500,"antes":3499,"diferenca":1,"partes":{"fora do bot":1}}
+{"t":1795975903,"saldo":3502,"antes":3500,"diferenca":2,"partes":{"vídeos da loja":2}}
+{"t":1795976083,"saldo":3504,"antes":3502,"diferenca":2,"partes":{"vídeos da loja":2}}
+{"t":1795976263,"saldo":3505,"antes":3504,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795976445,"saldo":3506,"antes":3505,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795976747,"saldo":3502,"antes":3506,"diferenca":-4,"partes":{"amigáveis":-4}}
+{"t":1795979383,"saldo":3505,"antes":3502,"diferenca":3,"partes":{"vídeos da loja":3}}
+{"t":1795979560,"saldo":3507,"antes":3505,"diferenca":2,"partes":{"vídeos da loja":2}}
+{"t":1795980045,"saldo":3510,"antes":3507,"diferenca":3,"partes":{"vídeos da loja":3}}
+{"t":1795980106,"saldo":3511,"antes":3510,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795980364,"saldo":3498,"antes":3511,"diferenca":-13,"partes":{"estágio":-13}}
+{"t":1795980438,"saldo":3485,"antes":3498,"diferenca":-13,"partes":{"estágio":-13}}
+{"t":1795983648,"saldo":3490,"antes":3485,"diferenca":5,"partes":{"vídeos da loja":5}}
+{"t":1795984247,"saldo":3493,"antes":3490,"diferenca":3,"partes":{"vídeos da loja":3}}
+{"t":1795986390,"saldo":3494,"antes":3493,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795987245,"saldo":3499,"antes":3494,"diferenca":5,"partes":{"vídeos da loja":5}}
+{"t":1795989655,"saldo":3502,"antes":3499,"diferenca":3,"partes":{"vídeos da loja":3}}
+{"t":1795989841,"saldo":3446,"antes":3502,"diferenca":-56,"partes":{"amigáveis":-56}}
+{"t":1795990222,"saldo":3447,"antes":3446,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795992560,"saldo":3449,"antes":3447,"diferenca":2,"partes":{"vídeos da loja":2}}
+{"t":1795993546,"saldo":3452,"antes":3449,"diferenca":3,"partes":{"vídeos da loja":3}}
+{"t":1795993787,"saldo":3455,"antes":3452,"diferenca":3,"partes":{"vídeos da loja":3}}
+{"t":1795993935,"saldo":3456,"antes":3455,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795995165,"saldo":3450,"antes":3456,"diferenca":-6,"partes":{"transferências":-6},"jogadores":["Tavernier","Øyvann"]}
+{"t":1795995322,"saldo":3445,"antes":3450,"diferenca":-5,"partes":{"transferências":-5},"jogadores":["Jesús Rodríguez","Jurkovskis"]}
+{"t":1795995343,"saldo":3443,"antes":3445,"diferenca":-2,"partes":{"transferências":-2},"jogadores":["J. Martínez","S. Rahimi"]}
+{"t":1795996064,"saldo":3442,"antes":3443,"diferenca":-1,"partes":{"transferências":-1},"jogadores":["Kim Min-jae"]}
+{"t":1795996243,"saldo":3443,"antes":3442,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1795997158,"saldo":3446,"antes":3443,"diferenca":3,"partes":{"fora do bot":3}}
+{"t":1795998461,"saldo":3450,"antes":3446,"diferenca":4,"partes":{"vídeos da loja":4}}
+{"t":1795999019,"saldo":3454,"antes":3450,"diferenca":4,"partes":{"vídeos da loja":4}}
+{"t":1796000267,"saldo":3455,"antes":3454,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1796001860,"saldo":3456,"antes":3455,"diferenca":1,"partes":{"vídeos da loja":1}}

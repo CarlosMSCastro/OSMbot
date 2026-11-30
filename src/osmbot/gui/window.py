@@ -22,7 +22,7 @@ from datetime import datetime
 from pathlib import Path
 
 from PySide6.QtCore import QEvent, QLockFile, QObject, QPoint, QPointF, QRectF, QSize, Qt, QTimer, Signal
-from PySide6.QtGui import (QAction, QColor, QCursor, QFont, QFontDatabase, QFontMetrics, QIcon, QImage, QPainter, QPainterPath, QPalette, QPen,
+from PySide6.QtGui import (QAction, QColor, QCursor, QFont, QFontDatabase, QFontMetrics, QIcon, QImage, QImageReader, QPainter, QPainterPath, QPalette, QPen,
                            QPixmap, QRegion)
 from PySide6.QtWidgets import (QAbstractItemView, QApplication, QCheckBox, QDialog, QFrame, QGraphicsColorizeEffect, QGridLayout, QGroupBox, QHBoxLayout, QLabel,
                                QMainWindow, QMenu, QMessageBox, QProxyStyle, QPushButton, QScrollArea, QSizePolicy, QStackedWidget, QStyle,
@@ -76,6 +76,8 @@ def blend(colour: str | None, alpha: float, under: str = "#1a2052") -> str:
     return QColor(*(int(b + (a - b) * alpha) for a, b in ((c.red(), base.red()), (c.green(), base.green()),
                                                          (c.blue(), base.blue())))).name()
 LOGOS = Path.home() / ".osmbot" / "logos"
+FLAGS = Path.home() / ".osmbot" / "bandeiras"  # the leagues' country flags, from the game's own server (2026-11-29)
+_flag_tries: set[str] = set()
 TRAY_DOT = {True: "#9be22d", False: "#9a9a9a"}  # lime with a white ring: readable on the green logo at 16 px
 ROW_HEIGHT, HEADER_HEIGHT = 22, 24
 STYLE = (
@@ -316,6 +318,28 @@ def logo_colour(image: QImage) -> str:
         return COLOURS[GREY]
     (hue, sat, val), _ = counts.most_common(1)[0]
     return QColor.fromHsv(hue * 15 + 7, min(255, sat * 64 + 32), min(255, val * 64 + 32)).name()
+
+
+def fetch_flag(code: str) -> Path | None:
+    """A country's flag (SVG) from the game's server, kept in ~/.osmbot/bandeiras (fetched once per country)."""
+    import urllib.request
+
+    from osmbot.countries import FLAG_URL
+
+    target = FLAGS / f"{code}.svg"
+    if target.exists():
+        return target
+    try:
+        FLAGS.mkdir(parents=True, exist_ok=True)
+        request = urllib.request.Request(FLAG_URL.format(code=code), headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(request, timeout=20) as response:
+            data = response.read()
+        if b"<svg" not in data[:2000]:
+            return None
+        target.write_bytes(data)
+        return target
+    except Exception:
+        return None
 
 
 def fetch_logo(key: str, url: str) -> Path | None:
@@ -1683,10 +1707,14 @@ class ClubCard(QFrame):
     the trophies and the Winners Cup ticket in place of the checklist (D-097)."""
 
     LABEL_WIDTH = 104
+    FLAG = (16, 12)  # the league's country flag, before the place (owner, 2026-11-29)
+    flag_ready = Signal(str)  # a flag fetched in the background: show it
 
     def __init__(self):
         super().__init__()
         self.setObjectName("card")
+        self.country = None
+        self.flag_ready.connect(lambda code: self._show_flag())
         self.colour = ""
         self.hovered = None  # the window's "read this club again" (set by the window)
         self.club_name = ""
@@ -1735,6 +1763,13 @@ class ClubCard(QFrame):
         titles.addLayout(name_row)
         place_row = QHBoxLayout()
         place_row.setSpacing(0)
+        self.flag = QLabel()
+        self.flag.setFixedSize(*self.FLAG)
+        self.flag.setStyleSheet("background: transparent;")
+        self.flag.hide()
+        place_row.addWidget(self.flag, 0, Qt.AlignVCenter)
+        place_row.addSpacing(5)
+        self.flag_gap = place_row.itemAt(place_row.count() - 1)
         place_row.addWidget(self.header)
         place_row.addStretch(1)
         titles.addLayout(place_row)
@@ -1918,11 +1953,39 @@ class ClubCard(QFrame):
         if self.hovered and self.club_name:
             self.hovered(self.club_name)
 
+    def _show_flag(self) -> None:
+        """The flag of the league's country, the name on hover; fetched in the background the first time."""
+        country = self.country
+        target = FLAGS / f"{country['code']}.svg" if country else None
+        if target is not None and not target.exists():
+            code = country["code"]
+            if code not in _flag_tries:  # once per run: a country the server does not have stays without a flag
+                _flag_tries.add(code)
+                threading.Thread(target=lambda: fetch_flag(code) and self.flag_ready.emit(code), name="osmbot-flag",
+                                 daemon=True).start()
+            target = None
+        if target is None:
+            self.flag.hide()
+            self.flag_gap.changeSize(0, 0)
+            return
+        ratio = self.devicePixelRatioF()
+        w, h = self.FLAG
+        reader = QImageReader(str(target))  # the SVG drawn at the size it is shown, sharp on any screen
+        reader.setScaledSize(QSize(round(w * ratio), round(h * ratio)))
+        pixmap = QPixmap.fromImage(reader.read())
+        pixmap.setDevicePixelRatio(ratio)
+        self.flag.setPixmap(pixmap)
+        self.flag.setToolTip(country["en"] if language() == "en" else country["pt"])
+        self.flag_gap.changeSize(5, 0)
+        self.flag.show()
+
     def show_club(self, club: dict) -> None:
         self.club_name = club["name"]
         self.key = club.get("key")
         self.name.setText(club["name"] + (f"  ·  {tr('desativado')}" if self.off else ""))
         self.header.setText(tr(club["header"]))
+        self.country = club.get("country")
+        self._show_flag()
         self.header.setToolTip(tip_grid(club.get("table_tip"), self.colour))  # as the game's table (owner, 2026-10-15)
         self.round.show_round(club.get("round") or "", club.get("fixtures"))
         self.cup.setText(tr(f"🏆 {club['cup_line']}"))

@@ -4,6 +4,19 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-PT/1.1.0/); 
 
 Este ficheiro é o **histórico de versões, para quem lê o repo**. O diário interno de cada sessão de trabalho está em [`docs/WORKLOG.md`](docs/WORKLOG.md).
 
+## [0.22.0] — 2026-11-29
+
+Estágio e treino secreto à última hora quando acendes a luz no pré-jogo, a bandeira do país de cada liga no cartão, e 1 amigável por omissão.
+
+### Adicionado
+- **Estágio + treino secreto a 10 min do jogo (D-103):** no pré-jogo de cada clube há uma luz. Ao clicar, o bot diz quanto custa; se aceitares, a luz fica verde e o bot marca o treino secreto e depois o estágio a 10 min do jogo (tenta de minuto a minuto até 1 min antes), confirma pela carteira e apaga a luz. Com a luz acesa, a força do "Onze" já conta o nosso estágio. Fica registado em `logs/<PC>/estagios` e, na carteira, como "estágio" (fora do teto diário).
+- **Bandeira do país** no cartão de cada clube, antes do lugar no campeonato, com o nome do país ao passar o rato (as bandeiras vêm do servidor do jogo e ficam guardadas). A Taça dos Vencedores não tem bandeira.
+
+### Alterado
+- **Amigáveis por omissão (D-124):** um clube sem número escolhido (p. ex. um clube novo) faz **1 amigável por jornada** (2 nos eventos de amigáveis), em vez de 4 (8). O número que escolheste em cada clube continua a mandar.
+- **Força do adversário (D-123):** o estágio que um humano usou no último jogo contra nós já não entra na força dele; só o que se vê.
+- **Linha do tempo:** um evento a decorrer fica na hora em que acaba (com o tempo que falta), em vez de ficar sempre em "já".
+
 ## [0.21.0] — 2026-11-25
 
 Escolhes quantos amigáveis o bot faz em cada clube, as mudanças nas Definições contam logo e o cartão de compras mostra sempre as mais baratas, com ou sem "SALE".

@@ -1,4 +1,16 @@
+import pytest
+
+from osmbot.board import timeline
 from osmbot.board.timeline import action, add, future_view, past_view
+
+
+@pytest.fixture(autouse=True)
+def _four_friendlies(monkeypatch):
+    """Written with 4 friendlies a round (the old default); the default itself (1, D-124) is in test_settings.py."""
+    from osmbot import settings
+
+    monkeypatch.setattr(settings, "FRIENDLIES_DEFAULT", 4)
+    monkeypatch.setattr(timeline, "FRIENDLIES_DEFAULT", 4)
 
 NOW = 1_000_000.0
 
