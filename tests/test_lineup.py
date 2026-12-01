@@ -1,4 +1,4 @@
-from osmbot.theory.lineup import bench_notes, bench_warnings, formation_name, places, position_warnings, tactic_check, tactic_notes, tactic_warnings
+from osmbot.theory.lineup import _lacks, bench_notes, bench_warnings, formation_name, places, position_warnings, tactic_check, tactic_notes, tactic_warnings
 
 
 def p(name, position, lineup, stat, fitness=100, unavailable=0):
@@ -161,8 +161,9 @@ def test_the_formation_is_4_3_3_a_and_5_defenders_only_against_a_stronger_analys
     assert tactic_warnings(a, 108, None, away=True) == ["Formação 4-3-3 A: devia ser 4-3-3 B (fora de casa)"]
     assert tactic_warnings(b, 100, 103, away=True) == ["Formação 4-3-3 B: devia ser de 5 defesas (adversário mais forte)"]
     assert tactic_notes(a, [], 100, 108, away=True) == []
-    assert tactic_warnings({"formation": 523, "formationDetail": "A", "style": 2}, 104, 100, away=True) == [
-        "Formação 5-2-3: devia ser 4-3-3 B (fora de casa)"]
+    assert tactic_warnings({"formation": 523, "formationDetail": "A", "style": 2}, 104, 100, away=True) == []  # D-125
+    assert tactic_warnings({"formation": 523, "formationDetail": "A", "style": 2}, 113, 100, away=True) == [
+        "Formação 5-2-3: devia ser 4-3-3 A ou 4-3-3 B (fora de casa)"]
     five = {"formation": 532, "formationDetail": "A", "style": 2}
     assert tactic_warnings(five, 100, None) == ["Formação 5-3-2: devia ser 4-3-3 A"]  # before the analysis
     assert tactic_warnings(five, 100, 101) == []
@@ -584,23 +585,37 @@ def test_away_before_the_analysis_of_a_human_with_close_strengths_the_5_2_3_serv
     """D-115 (owner, 2026-11-20): his login boosts are only known after the analysis, so the 5-2-3 is right too."""
     five = {"formation": 523, "formationDetail": "B", "style": 2}
     b = {"formation": 433, "formationDetail": "B", "style": 2}
-    assert tactic_warnings(five, 100, 99, [], True) == ["Formação 5-2-3: devia ser 4-3-3 B (fora de casa)"]  # as before
     assert tactic_warnings(five, 100, 99, [], True, unseen=True) == []
-    assert tactic_notes(five, [], 100, 99, True, unseen=True) == [
-        "5-2-3 aceite: fora, forças parecidas e a análise dele ainda não foi feita"]
+    assert tactic_notes(five, [], 100, 99, True, unseen=True) == ["5-2-3 aceite: fora e forças parecidas"]  # D-125
     assert tactic_warnings(b, 100, 99, [], True, unseen=True) == []  # the rule stays right
     assert tactic_warnings(five, 100, 99, [], False, unseen=True) != []  # at home no
-    assert tactic_warnings(five, 110, 100, [], True, unseen=True) != []  # we are more than 5 % above: no
+    assert tactic_warnings(five, 115, 100, [], True, unseen=True) != []  # clearly stronger: no
 
 
 def test_away_without_an_mdc_and_before_the_analysis_of_a_human_the_5_2_3_a_serves_too():
     """D-117 (owner, 2026-11-20): with no 4-3-3 B to play (no MDC), the 5-2-3 is right all the same when close."""
     no_mdc = squad(Rice=60)
     five = {"formation": 523, "formationDetail": "A", "style": 2}
-    assert tactic_warnings(five, 100, 99, no_mdc, True) == ["Formação 5-2-3: devia ser 4-3-3 A"]  # as before
     assert tactic_warnings(five, 100, 99, no_mdc, True, unseen=True) == []
-    assert tactic_notes(five, no_mdc, 100, 99, True, unseen=True) == [
-        "5-2-3 aceite: fora, forças parecidas e a análise dele ainda não foi feita"]
-    assert tactic_warnings(five, 110, 100, no_mdc, True, unseen=True) != []  # more than 5 % above: no
+    assert tactic_notes(five, no_mdc, 100, 99, True, unseen=True) == ["5-2-3 aceite: fora e forças parecidas"]
+    assert tactic_warnings(five, 115, 100, no_mdc, True, unseen=True) != []  # clearly stronger: no
     a433 = {"formation": 433, "formationDetail": "A", "style": 2}
     assert tactic_warnings(a433, 100, 99, no_mdc, True, unseen=True) == []  # the 4-3-3 A stays right
+
+
+def test_away_with_close_strengths_any_5_at_the_back_serves():
+    """D-125 (owner, 2026-12-01): away, neither side clearly stronger (12 %), any 5 at the back the squad can play is
+    right, before or after the analysis, human or computer, with 5 fit defenders in the right places (as D-109)."""
+    six = [{"name": f"D{i}", "position": 3, "specificPosition": sp, "fitness": 100, "unavailable": 0}
+           for i, sp in enumerate((3, 3, 3, 9, 12, 3))] + [
+        {"name": n, "position": 1, "specificPosition": sp, "fitness": 100, "unavailable": 0} for n, sp in (("EE", 8), ("ED", 11))]
+    for code, detail in ((532, "A"), (523, "B"), (541, "A")):
+        five = {"formation": code, "formationDetail": detail, "style": 2}
+        assert tactic_warnings(five, 100, 99, [], True) == [], code  # after the analysis too
+        assert tactic_warnings(five, 95, 100, [], True) == [], code  # he is a little stronger
+        assert tactic_warnings(five, 100, 99, [], False) != [], code  # at home no
+        assert tactic_warnings(five, 115, 100, [], True) != [], code  # we are clearly stronger: no
+    five = {"formation": 532, "formationDetail": "A", "style": 2}
+    assert tactic_notes(five, [], 100, 99, True) == ["5-3-2 aceite: fora e forças parecidas"]
+    assert _lacks(523, "A", six, bench=False) == {}  # 6 defenders are enough here (the 7 are not asked for)
+    assert _lacks(523, "A", six) == {0: "só 6 defesas no plantel"}

@@ -307,6 +307,11 @@ def _plan(tactic: dict | None, players: list[dict] | None, mine: float | None, o
             return [f"Formação {current} {'; '.join(own.values())}: serve {_names(choices)}"], [], choices[0][:3]
         return [f"Formação {current}: devia ser {wanted}"], [], choices[0][:3]
 
+    level = bool(away and mine and opponent and not _clearly_stronger(mine, opponent)
+                 and not _clearly_stronger(opponent, mine))
+    if level and code in dict(FIVE).values() and not _lacks(code, detail, players, bench=False):
+        # away and close: any 5 at the back the squad can play, 5 fit defenders in the right places (D-125)
+        return [], [f"{current} aceite: fora e forças parecidas"], None
     if ((vs_us or {}).get("formation") == HIS_523 and not _clearly_stronger(mine, opponent)
             and not _clearly_stronger(opponent, mine) and not _lacks(532, None, players, bench=False)):
         own = _lacks(code, detail, players, bench=False) if code else {}  # the bench step warns of a short bench (D-109)

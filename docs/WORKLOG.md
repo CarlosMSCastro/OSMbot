@@ -2,6 +2,13 @@
 
 Entradas mais recentes primeiro. Cada sessão: o que se fez · o que ficou por fazer · próximo passo.
 
+## 2026-12-01 — D-125: 5 defesas fora com forças parecidas (DESKTOP-KAM70RR)
+
+- Pré-jogo do clube da Bósnia (fora, Siroki Brijeg, +1 %): o "Onze" pedia 4-3-3 A com o 5-3-2 escolhido (6 defesas no plantel, sem MDC). Nos registos o Siroki joga 5 ou 6 defesas em casa e 4-3-3 B fora, sempre em contra-ataque; contra o 5-2-3 com forças parecidas o 5-3-2 deu 1,33 pts/jogo (3) e o 4-3-3 A 0,93 (14).
+- **D-125** (dono): fora, nenhum lado claramente mais forte → qualquer 5 defesas que o plantel jogue fica verde; chegam 5 defesas em forma. Código em `theory/lineup._plan`; 670 testes. **Por instalar:** só vale com a versão nova.
+- Proposta não aceite (o dono achou irrelevante): prever a formação dele pelo último jogo no mesmo local (casa/fora).
+- **Próximo passo:** medir os jogos fora com 5 defesas e forças parecidas na verificação semanal.
+
 ## 2026-11-30 — Faixa SALE: 5 no hover, lista por posição ao clicar (PT-LA-02-0095-N)
 - **Dono:** no hover dos "SALE" mostrar uns 5 em vez de 3, e filtros por posição.
 - **Feito (`THEORY.md` §7.7):** o painel guardava até 40 (`engine.SALE_LIST`, já retirado, ver abaixo); `view.sale_view` dá 5 no hover (`SALE_HOVER`) com "+N · clica para ver todos e filtrar por posição" e `by_pos` (Todos/GR/DEF/MED/ATA, só as que têm algum); `window.SaleList`: clique na faixa → caixa com botões por posição e a tabela (fecha ao clicar fora). Um hover não aceita cliques, por isso os filtros ficam no clique. 1 teste novo; 668 testes; pyflakes sem nada novo; caixa montada offscreen.

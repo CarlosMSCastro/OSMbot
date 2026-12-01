@@ -1043,3 +1043,27 @@
 {"t":1795999019,"saldo":3454,"antes":3450,"diferenca":4,"partes":{"vídeos da loja":4}}
 {"t":1796000267,"saldo":3455,"antes":3454,"diferenca":1,"partes":{"vídeos da loja":1}}
 {"t":1796001860,"saldo":3456,"antes":3455,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1796004403,"saldo":3458,"antes":3456,"diferenca":2,"partes":{"vídeos da loja":2}}
+{"t":1796004761,"saldo":3460,"antes":3458,"diferenca":2,"partes":{"vídeos da loja":2}}
+{"t":1796004941,"saldo":3462,"antes":3460,"diferenca":2,"partes":{"vídeos da loja":2}}
+{"t":1796005123,"saldo":3463,"antes":3462,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1796005137,"saldo":3464,"antes":3463,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1796005544,"saldo":3465,"antes":3464,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1796008114,"saldo":3467,"antes":3465,"diferenca":2,"partes":{"vídeos da loja":2}}
+{"t":1796008292,"saldo":3468,"antes":3467,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1796008409,"saldo":3469,"antes":3468,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1796008696,"saldo":3472,"antes":3469,"diferenca":3,"partes":{"vídeos da loja":3}}
+{"t":1796008830,"saldo":3473,"antes":3472,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1796009229,"saldo":3474,"antes":3473,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1796070590,"saldo":3539,"antes":3537,"diferenca":2,"partes":{"vídeos da loja":2}}
+{"t":1796071075,"saldo":3541,"antes":3542,"diferenca":-1,"partes":{"vídeos da loja":1,"transferências":-2},"jogadores":["Kim Min-jae","A. Ramadan"]}
+{"t":1796071255,"saldo":3539,"antes":3541,"diferenca":-2,"partes":{"vídeos da loja":1,"transferências":-3},"jogadores":["El Ftouhi","Tailson","Bernardo"]}
+{"t":1796071435,"saldo":3537,"antes":3539,"diferenca":-2,"partes":{"transferências":-2},"jogadores":["Khusanov","Cucurella"]}
+{"t":1796072759,"saldo":3539,"antes":3537,"diferenca":2,"partes":{"vídeos da loja":2}}
+{"t":1796074680,"saldo":3544,"antes":3539,"diferenca":5,"partes":{"vídeos da loja":5}}
+{"t":1796074706,"saldo":3545,"antes":3544,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1796074922,"saldo":3546,"antes":3545,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1796076046,"saldo":3548,"antes":3546,"diferenca":2,"partes":{"vídeos da loja":2}}
+{"t":1796078073,"saldo":3551,"antes":3548,"diferenca":3,"partes":{"vídeos da loja":3}}
+{"t":1796078229,"saldo":3552,"antes":3551,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1796081876,"saldo":3553,"antes":3552,"diferenca":1,"partes":{"vídeos da loja":1}}

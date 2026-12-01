@@ -1,0 +1,3 @@
+{"t":1796133293,"evento":"levantar","tipo":"doctor","clube":"leagues/229039036/teams/12","semana":17,"caso":11892437,"jogador":993235689,"nome":"Kvaratskhelia","antes":{"fora":2,"lesao":22,"suspensao":0},"depois":{"fora":1,"lesao":22,"suspensao":0}}
+{"t":1796133295,"evento":"pôr","tipo":"doctor","clube":"leagues/229039036/teams/12","semana":17,"jogador":993235689,"nome":"Kvaratskhelia","antes":{"fora":1,"lesao":22,"suspensao":0}}
+{"t":1796133297,"evento":"levantar","tipo":"lawyer","clube":"leagues/229039036/teams/12","semana":17,"caso":12764193,"jogador":991959614,"nome":"Bastoni","antes":{"fora":2,"lesao":0,"suspensao":54},"depois":{"fora":1,"lesao":0,"suspensao":54}}

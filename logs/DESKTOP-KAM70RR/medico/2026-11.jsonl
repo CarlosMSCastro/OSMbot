@@ -24,3 +24,5 @@
 {"t":1795052379,"evento":"levantar","tipo":"doctor","clube":"leagues/215028346/teams/9","semana":29,"caso":7448815,"jogador":926818767,"nome":"Akliouche","antes":{"fora":1,"lesao":29,"suspensao":0},"depois":{"fora":0,"lesao":0,"suspensao":0}}
 {"t":1795052381,"evento":"pôr","tipo":"doctor","clube":"leagues/229039036/teams/12","semana":5,"jogador":990744287,"nome":"Cucurella","antes":{"fora":2,"lesao":13,"suspensao":0}}
 {"t":1795982256,"evento":"pôr","tipo":"doctor","clube":"leagues/234041865/teams/14","semana":1,"jogador":797902463,"nome":"Onasci","antes":{"fora":2,"lesao":22,"suspensao":0}}
+{"t":1796070461,"evento":"pôr","tipo":"doctor","clube":"leagues/229039036/teams/12","semana":17,"jogador":993235689,"nome":"Kvaratskhelia","antes":{"fora":2,"lesao":22,"suspensao":0}}
+{"t":1796070463,"evento":"pôr","tipo":"lawyer","clube":"leagues/229039036/teams/12","semana":17,"jogador":991959614,"nome":"Bastoni","antes":{"fora":2,"lesao":0,"suspensao":54}}

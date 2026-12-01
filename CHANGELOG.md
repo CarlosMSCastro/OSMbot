@@ -4,6 +4,13 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-PT/1.1.0/); 
 
 Este ficheiro é o **histórico de versões, para quem lê o repo**. O diário interno de cada sessão de trabalho está em [`docs/WORKLOG.md`](docs/WORKLOG.md).
 
+## [0.22.3] — 2026-12-01
+
+Fora de casa, com forças parecidas, o pré-jogo aceita as 5 defesas.
+
+### Alterado
+- **Passo "Onze" (D-125):** num jogo fora em que nenhum lado é claramente mais forte (até 12 %), qualquer formação de 5 defesas que o plantel consiga jogar (5-3-2, 5-2-3, 5-4-1) fica verde, com a nota "aceite: fora e forças parecidas". Vale antes e depois da análise, contra humanos e contra o computador, e chegam 5 defesas em forma (3 DC, 1 DE, 1 DD). Antes só o 5-2-3 servia, contra humanos ainda sem análise e até +5 % (D-115), e as 5 defesas pediam 7 defesas no plantel.
+
 ## [0.22.2] — 2026-11-30
 
 Ao clicar na faixa azul das compras vês o mercado todo que cabe no dinheiro, por posição, e não só as sugestões.
