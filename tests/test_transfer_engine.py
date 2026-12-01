@@ -194,7 +194,7 @@ def test_an_empty_place_counts_as_whoever_would_take_it_and_a_position_with_no_b
 
 
 def test_a_gap_takes_one_place_of_the_card_a_goalkeeper_gap_needs_fewer_than_two_and_the_last_rounds_stop_the_flips():
-    from osmbot.transfers.engine import depth_gaps, idle_money, sale_picks
+    from osmbot.transfers.engine import depth_gaps, sale_picks
 
     def keeper(pid, lineup, fitness=100, unavailable=0):
         return {**_starter(pid, 4, 80, lineup), "specificPosition": 6, "fitness": fitness, "unavailable": unavailable}
@@ -208,11 +208,6 @@ def test_a_gap_takes_one_place_of_the_card_a_goalkeeper_gap_needs_fewer_than_two
     picks = sale_picks(market, hurt, 100e6)
     assert [p["nome"] for p in picks] == ["S1", "S4", "S5"] and picks[0]["suplente"]  # 1 backup; 24-60 M before 12 M
     assert [p["nome"] for p in sale_picks(market, hurt, 100e6, rounds_left=8)] == ["S1"]  # flips stop near the end
-    eleven = [keeper(1, 1), keeper(20, 12)] + field[:-1] + [{**_starter(11, 2, 90, 11), "specificPosition": 5}]
-    buy = _sale(6, 2, 112, 60e6, 50e6)
-    buy["player"]["specificPosition"] = 5
-    assert idle_money([buy], eleven, 280e6, 9) is None
-    assert idle_money([buy], eleven, 280e6, 5) == "280 M parados a 5 jornadas do fim: S6 112 por 60 M reforça T11 90"
 
 
 def test_a_better_player_on_the_bench_means_the_starter_is_only_resting_him():

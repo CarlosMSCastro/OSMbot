@@ -249,21 +249,6 @@ def sale_picks(market: list[dict], players: list[dict], money: float, count: int
     return sorted(kept, key=lambda r: not r["suplente"])[:count]  # stable: the order above
 
 
-def idle_money(market: list[dict], players: list[dict], money: float, rounds_left: int | None,
-               places: dict[int, int] | None = None) -> str | None:
-    """In the season's last rounds, money that could still reach the eleven (owner, 2026-11-02; THEORY.md 7.7): money
-    left at the end is lost. The biggest upgrade of an outfield place first; a goalkeeper rested for a match is no gap."""
-    if rounds_left is None or rounds_left > LAST_ROUNDS:
-        return None
-    upgrades = [p for p in sale_picks(market, players, money, count=len(market) or 1, places=places, rounds_left=rounds_left)
-                if p["reforco"]]
-    best = min(upgrades, key=lambda p: (p["pos"] == "GR", -p["ganho"]), default=None)
-    if not best:
-        return None
-    return (f"{money / 1e6:.0f} M parados a {rounds_left} jornadas do fim: {best['nome']} {best['rating']} "
-            f"por {best['preco'] / 1e6:.0f} M reforça {best['fraco']}")
-
-
 def sale_changes(before: dict | None, rows: dict[str, dict], now: float) -> tuple[dict, list[dict], list[dict]]:
     """(new state, those that appeared, those that left) between two reads of the game's listings ("SALE" or all of
     them). Each keeps when it was first seen and its price then (``preco_inicial``: the game lowers its prices day by

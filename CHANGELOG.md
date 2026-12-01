@@ -4,6 +4,13 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-PT/1.1.0/); 
 
 Este ficheiro é o **histórico de versões, para quem lê o repo**. O diário interno de cada sessão de trabalho está em [`docs/WORKLOG.md`](docs/WORKLOG.md).
 
+## [0.22.5] — 2026-12-01
+
+Sai o aviso do dinheiro parado.
+
+### Removido
+- **Aviso de dinheiro parado:** nas últimas 8 jornadas a janela já não diz "N M parados a X jornadas do fim: … reforça …" (pedido do dono). Continua a não sugerir revendas nessas jornadas.
+
 ## [0.22.4] — 2026-12-01
 
 O aviso das 5 defesas fora diz o que falta, em vez de pedir o 4-3-3 A.

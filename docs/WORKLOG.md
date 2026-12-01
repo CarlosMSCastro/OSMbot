@@ -8,6 +8,8 @@ Entradas mais recentes primeiro. Cada sessão: o que se fez · o que ficou por f
 - **D-125** (dono): fora, nenhum lado claramente mais forte → qualquer 5 defesas que o plantel jogue fica verde; chegam 5 defesas em forma. Código em `theory/lineup._plan`; 670 testes. **Por instalar:** só vale com a versão nova.
 - Proposta não aceite (o dono achou irrelevante): prever a formação dele pelo último jogo no mesmo local (casa/fora).
 - **Próximo passo:** medir os jogos fora com 5 defesas e forças parecidas na verificação semanal.
+- **Dono: "não gosto do aviso do dinheiro parado".** Retirado ("N M parados a X jornadas do fim: …", de 2026-11-02): sai `engine.idle_money`, a chamada em `dashboard`, a tradução em `i18n` e o teste; `THEORY.md` §7.7 riscado. Fica a regra de não sugerir revendas nas últimas 8 jornadas (`LAST_ROUNDS`). 671 testes. Só vale com a versão nova / ao reiniciar o bot.
+- **Versão 0.22.5 (pedido do dono):** `pyproject`, `__init__`, `CHANGELOG`. **Por fazer (dono):** commit e push.
 
 ## 2026-11-30 — Faixa SALE: 5 no hover, lista por posição ao clicar (PT-LA-02-0095-N)
 - **Dono:** no hover dos "SALE" mostrar uns 5 em vez de 3, e filtros por posição.

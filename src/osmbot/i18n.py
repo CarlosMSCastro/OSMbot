@@ -316,8 +316,6 @@ PATTERNS = [(re.compile(pattern), replace) for pattern, replace in (
     (r"^Provável: J(\d+)(?: \((.+) poupou\))? · ([\d-]+) · média (\d+)(?: · falta (\d+))?$",
      lambda m: f"Likely: R{m[1]}" + (f" ({m[2].replace('J', 'R')} rested)" if m[2] else "") + f" · {m[3]} · average {m[4]}"
                + (f" · {m[5]} missing" if m[5] else "")),
-    (r"^(\d+) M parados a (\d+) jornadas do fim: (.+) por (\d+) M reforça (.+)$",
-     lambda m: f"{m[1]} M idle with {m[2]} rounds left: {m[3]} for {m[4]} M upgrades {m[5]}"),
     (r"^Jogo decisivo contra (.+?)( \(força .+\))?: falta (.+)$",
      lambda m: f"Decisive match against {m[1]}{(m[2] or '').replace('força', 'strength')}: missing {m[3].replace(' e ', ' and ')}"),
     (r"⚠ Cansados: (.+)", lambda m: f"⚠ Tired: " + re.sub(r"sem suplente (\w+)", lambda n: f"no cover {_w(n[1])}", m[1])),

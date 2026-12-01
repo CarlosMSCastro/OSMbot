@@ -22,7 +22,7 @@ from osmbot.game.slots import SlotStatus, count_listed
 from osmbot.inventory.policy import UNIVERSAL_TRAINER, active_until
 from osmbot.settings import club_key
 from osmbot.theory.fitness import YELLOW_BELOW, low_morale, tired_starters, uncovered
-from osmbot.transfers.engine import idle_money, sale_options, sale_picks
+from osmbot.transfers.engine import sale_options, sale_picks
 
 POSITIONS = {1: "ATA", 2: "MED", 3: "DEF", 4: "GR"}
 NEXT_MATCH_TIMER = 14
@@ -201,8 +201,7 @@ def collect(client, only: str | None = None) -> dict:
                                                 rounds_left=left),
                             "mercado": market_rows(market, players, budget),  # on the stripe's click (owner, 2026-11-30)
                             "certo": league_sells_at_max(client, team["leagueId"])}
-            notes = [idle_money(market, players, budget, left, club.get("places")),
-                     decisive_match(club.get("next"), _boosts_due(club.get("prep") or {}), club.get("strength"))]
+            notes = [decisive_match(club.get("next"), _boosts_due(club.get("prep") or {}), club.get("strength"))]
             club["reminders"] = [note for note in notes if note]
         except OSError:
             raise
