@@ -4,6 +4,13 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-PT/1.1.0/); 
 
 Este ficheiro é o **histórico de versões, para quem lê o repo**. O diário interno de cada sessão de trabalho está em [`docs/WORKLOG.md`](docs/WORKLOG.md).
 
+## [0.22.6] — 2026-12-01
+
+A faixa SALE aparece sempre, em todos os clubes.
+
+### Alterado
+- **Faixa SALE:** já não desaparece quando a regra não escolhe ninguém (pedido do dono: só aparecia num dos 4 clubes). Diz "Nenhum SALE pela regra · N no mercado que cabem no dinheiro"; ao passar o rato mostra os 5 mais baratos face ao valor (× valor) e ao clicar todo o mercado que cabe no dinheiro, por posição. Sem dinheiro para ninguém: "Nenhum cabe no dinheiro"; se o mercado não se leu: "Mercado não lido".
+
 ## [0.22.5] — 2026-12-01
 
 Sai o aviso do dinheiro parado.

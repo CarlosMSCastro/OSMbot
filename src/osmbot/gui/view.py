@@ -337,11 +337,12 @@ def sale_view(club: dict) -> dict | None:
     price and estimated resale profit ("?" when the league does not sell at the maximum), its marks and how many more;
     on hover the first ``SALE_HOVER`` as a table and on click the whole market the club can pay for by general
     position (``by_pos``), with "suplente" (a specific position with no backup), "reforço" (better than the
-    weakest starter) and "pechincha". None: no stripe."""
-    sale = club.get("sale") or {}
-    picks = sale.get("picks") or []
-    if not picks:
+    weakest starter) and "pechincha". With no pick the stripe stays (owner, 2026-12-01: "tem que mostrar sempre"),
+    to see the market the club can pay for, by position and price against value. None: the board not read yet."""
+    if "sale" not in club:
         return None
+    sale = club["sale"] or {}
+    picks = sale.get("picks") or []
     unsure = "" if sale.get("certo") else "?"
 
     def tags(p: dict) -> list[str]:
@@ -359,7 +360,6 @@ def sale_view(club: dict) -> dict | None:
 
     from osmbot.transfers.engine import BARGAIN, SALE_RATIO
 
-    best = picks[0]
     suggested = {p["jogador"]: p for p in picks if p.get("jogador") is not None}
 
     def row(p: dict) -> tuple[list[str], bool]:
@@ -381,14 +381,24 @@ def sale_view(club: dict) -> dict | None:
     # on click, the whole market the club can pay for, by general position (owner, 2026-11-30: "explorar o mercado"),
     # the rule's marks kept; only the positions that have any, in the game's order
     market = [plain(p) for p in sale["mercado"]] if sale.get("mercado") else picks
-    more = len(picks) - SALE_HOVER
-    grid = table(rows[:SALE_HOVER], ("+" + str(more) + " · " if more > 0 else "") +
-                 f"clica para ver o mercado: {len(market)} que cabem no dinheiro")
-    by_pos = {"Todos": table([row(p) for p in market], "")}
+    by_pos = {"Todos": table([row(p) for p in market], "")} if market else {}
     for general in ("GR", "DEF", "MED", "ATA"):
         chosen = [row(p) for p in market if p["pos"] == general]
         if chosen:
             by_pos[general] = table(chosen, "")
+    if not picks:  # nobody by the rule: the market's cheapest against value on hover, the whole of it on click
+        if club["sale"] is None:
+            return {"player": "Mercado não lido", "price": "", "sale": False, "profit": "", "tags": [], "more": 0,
+                    "tip": None, "by_pos": {}}
+        foot = f"clica para ver o mercado: {len(market)} que cabem no dinheiro" if market else ""
+        return {"player": "Nenhum SALE pela regra", "sale": False, "tags": [], "more": 0,
+                "price": f"{len(market)} no mercado que cabem no dinheiro" if market else "Nenhum cabe no dinheiro",
+                "profit": "", "tip": table([row(p) for p in market[:SALE_HOVER]], foot) if market else None,
+                "by_pos": by_pos}
+    best = picks[0]
+    more = len(picks) - SALE_HOVER
+    grid = table(rows[:SALE_HOVER], ("+" + str(more) + " · " if more > 0 else "") +
+                 f"clica para ver o mercado: {len(market)} que cabem no dinheiro")
 
     return {"player": f"{pos(best)} {best['rating']} · {best['nome']}", "price": money(best["preco"]),
             "sale": best["razao"] <= SALE_RATIO and not best.get("treinador"),  # the game's ribbon: not every pick has it

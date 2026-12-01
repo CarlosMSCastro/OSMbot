@@ -1592,9 +1592,11 @@ class SaleStripe(QFrame):
         self.more.setText(f"+{sale['more']}" if sale["more"] else "")
         self.more.setStyleSheet("color: rgba(255,255,255,170);")
         self.player.setText(tr(sale["player"]))
-        self.price.setText(f"<b>{sale['price']}</b>&nbsp;&nbsp;·&nbsp;&nbsp;<span style='color:#b8f5c8'>"
-                           f"{escape_text(tr(sale['profit']))}</span>")
-        self.setToolTip(tip_grid(sale["tip"]))
+        profit = (f"&nbsp;&nbsp;·&nbsp;&nbsp;<span style='color:#b8f5c8'>{escape_text(tr(sale['profit']))}</span>"
+                  if sale["profit"] else "")  # none with no pick by the rule (owner, 2026-12-01)
+        self.price.setText(f"<b>{escape_text(tr(sale['price']))}</b>{profit}")
+        self.price.setVisible(bool(sale["price"]))
+        self.setToolTip(tip_grid(sale["tip"]) if sale["tip"] else "")
         self.by_pos = sale.get("by_pos") or {}
         self.setCursor(Qt.PointingHandCursor if self.by_pos else Qt.ArrowCursor)
 

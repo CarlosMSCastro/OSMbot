@@ -350,8 +350,8 @@ def test_the_sale_line_shows_the_best_and_the_three_on_hover():
     pick = {"pos": "DEF", "rating": 85, "nome": "S1", "idade": 26, "preco": 11_000_000, "razao": 1.1, "lucro": 14_000_000,
             "reforco": True, "fraco": "T1 79", "pechincha": True}
     deal = {**pick, "nome": "S2", "lucro": 9_000_000, "reforco": False, "fraco": None, "pechincha": False}
-    assert sale_view({}) is None and sale_view({"sale": {"picks": [], "certo": True}}) is None
-    sale = sale_view({"sale": {"picks": [pick, deal], "certo": True}})
+    assert sale_view({}) is None  # the board not read yet
+    sale =sale_view({"sale": {"picks": [pick, deal], "certo": True}})
     assert (sale["player"], sale["price"], sale["profit"]) == ("DEF 85 · S1", "11 M", "lucro ~14 M")
     assert sale["tags"] == ["reforço", "pechincha"] and sale["more"] == 1  # the blue stripe (owner, 2026-10-15)
     assert sale["sale"] and not sale_view({"sale": {"picks": [{**deal, "razao": 1.7}], "certo": True}})["sale"]  # no ribbon
@@ -385,6 +385,20 @@ def test_the_sale_hover_shows_five_and_the_click_the_market_by_position():  # ow
     assert len(sale["by_pos"]["Todos"]["rows"]) == 10
     assert sale["by_pos"]["GR"]["rows"][0][0][-1] == "reforço (> F 77)"  # the rule's marks kept
     assert [(r[0][2], r[0][-1]) for r in sale["by_pos"]["MED"]["rows"]] == [("M", "pechincha"), ("T", "treinador")]
+
+
+def test_the_sale_stripe_stays_with_no_pick_by_the_rule():  # owner, 2026-12-01: "tem que mostrar sempre"
+    from osmbot.gui.view import sale_view
+
+    row = {"pos": "DEF", "rating": 70, "nome": "C", "idade": 25, "preco": 2_000_000, "razao": 1.2, "jogador": 1,
+           "valor": 1_700_000, "lucro": 0}
+    sale = sale_view({"sale": {"picks": [], "mercado": [row, {**row, "pos": "ATA", "jogador": 2, "nome": "D"}], "certo": True}})
+    assert (sale["player"], sale["price"], sale["profit"], sale["sale"]) == ("Nenhum SALE pela regra", "2 no mercado que cabem no dinheiro", "", False)
+    assert [r[0][2] for r in sale["tip"]["rows"]] == ["C", "D"] and sale["tip"]["rows"][0][0][5] == "1,2×"
+    assert list(sale["by_pos"]) == ["Todos", "DEF", "ATA"]
+    broke = sale_view({"sale": {"picks": [], "mercado": [], "certo": True}})
+    assert broke["price"] == "Nenhum cabe no dinheiro" and broke["by_pos"] == {} and broke["tip"] is None
+    assert sale_view({"sale": None})["player"] == "Mercado não lido"
 
 
 def test_market_rows_are_every_affordable_listing_but_the_clubs_own():
