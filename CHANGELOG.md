@@ -4,6 +4,13 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-PT/1.1.0/); 
 
 Este ficheiro é o **histórico de versões, para quem lê o repo**. O diário interno de cada sessão de trabalho está em [`docs/WORKLOG.md`](docs/WORKLOG.md).
 
+## [0.22.4] — 2026-12-01
+
+O aviso das 5 defesas fora diz o que falta, em vez de pedir o 4-3-3 A.
+
+### Corrigido
+- **Passo "Onze" (D-125):** fora, com forças parecidas, uma formação de 5 defesas que o plantel não consegue jogar (p. ex. o 5-2-3 B, que leva 2 MDC, sem nenhum MDC no plantel) dizia "devia ser 4-3-3 A". Agora diz o que falta e quais servem ("Formação 5-2-3 B sem MDC no plantel: serve 5-3-2 A ou …"), e a Tática mostra as instruções da primeira delas.
+
 ## [0.22.3] — 2026-12-01
 
 Fora de casa, com forças parecidas, o pré-jogo aceita as 5 defesas.

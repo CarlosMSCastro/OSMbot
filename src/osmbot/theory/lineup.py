@@ -309,9 +309,14 @@ def _plan(tactic: dict | None, players: list[dict] | None, mine: float | None, o
 
     level = bool(away and mine and opponent and not _clearly_stronger(mine, opponent)
                  and not _clearly_stronger(opponent, mine))
-    if level and code in dict(FIVE).values() and not _lacks(code, detail, players, bench=False):
-        # away and close: any 5 at the back the squad can play, 5 fit defenders in the right places (D-125)
-        return [], [f"{current} aceite: fora e forças parecidas"], None
+    if level and code in dict(FIVE).values():  # away and close: any 5 at the back the squad can play, 5 fit
+        missing = _lacks(code, detail, players, bench=False)  # defenders in the right places (D-125)
+        if not missing:
+            return [], [f"{current} aceite: fora e forças parecidas"], None
+        able = [(f"{name} {d}", formation, d) for name, formation in FIVE for d in "AB"
+                if not _lacks(formation, d, players, bench=False)]
+        if able:  # the 5 at the back set is not one the squad can play: say why and which ones it can
+            return [f"Formação {current} {detail} {'; '.join(missing.values())}: serve {_names(able)}"], [], able[0]
     if ((vs_us or {}).get("formation") == HIS_523 and not _clearly_stronger(mine, opponent)
             and not _clearly_stronger(opponent, mine) and not _lacks(532, None, players, bench=False)):
         own = _lacks(code, detail, players, bench=False) if code else {}  # the bench step warns of a short bench (D-109)

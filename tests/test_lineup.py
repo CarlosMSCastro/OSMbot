@@ -619,3 +619,11 @@ def test_away_with_close_strengths_any_5_at_the_back_serves():
     assert tactic_notes(five, [], 100, 99, True) == ["5-3-2 aceite: fora e forças parecidas"]
     assert _lacks(523, "A", six, bench=False) == {}  # 6 defenders are enough here (the 7 are not asked for)
     assert _lacks(523, "A", six) == {0: "só 6 defesas no plantel"}
+
+
+def test_away_with_close_strengths_a_5_at_the_back_the_squad_cannot_play_says_why():
+    """D-125: the 5-2-3 B with no MDC is not asked for the 4-3-3 A; the step says what is missing and which serve."""
+    no_mdc = squad(Rice=60)
+    warned = tactic_warnings({"formation": 523, "formationDetail": "B", "style": 2}, 100, 99, no_mdc, True)
+    assert len(warned) == 1 and warned[0].startswith("Formação 5-2-3 B sem MDC") and "5-2-3 A" in warned[0]
+    assert "4-3-3" not in warned[0]

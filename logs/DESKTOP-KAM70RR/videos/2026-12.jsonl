@@ -83,3 +83,5 @@
 {"t":1796158634,"tipo":"loja","ok":true,"coins":1}
 {"t":1796158725,"tipo":"loja","ok":true,"coins":1}
 {"t":1796158854,"tipo":"treino","ok":false,"clube":"FK Sloga Meridian","jogador":"Carreras","erro":"o tempo do treino não baixou"}
+{"t":1796159572,"tipo":"loja","ok":true,"coins":1}
+{"t":1796159747,"tipo":"treino","ok":true,"clube":"FK Sloga Meridian","jogador":"Carreras"}
