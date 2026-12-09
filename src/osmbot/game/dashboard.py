@@ -259,7 +259,27 @@ def collect(client, only: str | None = None) -> dict:
     except Exception:
         pass
     return {"coins": wallet.get("amount"), "clubs": clubs, "ads": ads, "daily": daily, "read_at": started,
-            "events": calendar_events(started), "calendar": calendar_months(), "inventory": inventory}
+            "events": calendar_events(started), "calendar": calendar_months(), "inventory": inventory,
+            "xp": {"rating": account.get("skillRating"), "tiers": skill_tiers(client),
+                   "running": [{"clube": c["team"].get("name"), "saldo": (c.get("manager") or {}).get("leagueSkillRating")}
+                               for _, c in sorted((account.get("teamSlots") or {}).items()) if c and c.get("team")]}}
+
+
+_tiers: list[dict] = []
+
+
+def skill_tiers(client) -> list[dict]:
+    """The 10 levels of the manager's XP (``GET tiers``, fixed by the game): read once per run, [] if it failed."""
+    if not _tiers:
+        try:
+            status, body = client.get("tiers")
+            if status == 200 and isinstance(body, list):
+                _tiers.extend(body)
+        except OSError:
+            raise
+        except Exception:
+            pass
+    return _tiers
 
 
 def club_ticket(tickets, slot, name: str, now: float) -> dict | None:

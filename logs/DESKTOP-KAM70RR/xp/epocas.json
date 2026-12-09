@@ -1,0 +1,512 @@
+[
+{
+"t": 1682726400,
+"clube": "Porto",
+"liga": "Champions Cup 22/23",
+"posicao": 1,
+"objetivo": 11,
+"taca": "Quarter-finalist",
+"taca_ganha": false,
+"pontos": 8030
+},
+{
+"t": 1682899200,
+"clube": "Sporting de Braga",
+"liga": "Europe Cup 22/23",
+"posicao": 2,
+"objetivo": 9,
+"taca": "Round of 16",
+"taca_ganha": false,
+"pontos": 4849
+},
+{
+"t": 1683504000,
+"clube": "Rio Ave",
+"liga": "Portugal",
+"posicao": 2,
+"objetivo": 14,
+"taca": "Preliminaries",
+"taca_ganha": false,
+"pontos": 37742
+},
+{
+"t": 1684627200,
+"clube": "Porto",
+"liga": "Champions Cup 22/23",
+"posicao": 1,
+"objetivo": 11,
+"taca": "Cup Winner",
+"taca_ganha": true,
+"pontos": 17985
+},
+{
+"t": 1684713600,
+"clube": "Aston Villa",
+"liga": "England",
+"posicao": 4,
+"objetivo": 12,
+"taca": "Semi-finalist",
+"taca_ganha": false,
+"pontos": 35698
+},
+{
+"t": 1684886400,
+"clube": "Rio Ave",
+"liga": "Winners Cup",
+"posicao": 1,
+"objetivo": 11,
+"taca": "Semi-finalist",
+"taca_ganha": false,
+"pontos": 15944
+},
+{
+"t": 1685923200,
+"clube": "Aston Villa",
+"liga": "Winners Cup",
+"posicao": 4,
+"objetivo": 3,
+"taca": "Group stage",
+"taca_ganha": false,
+"pontos": 1971
+},
+{
+"t": 1687392000,
+"clube": "Perth Glory",
+"liga": "Australia",
+"posicao": 1,
+"objetivo": 1,
+"taca": "",
+"taca_ganha": false,
+"pontos": 11698
+},
+{
+"t": 1688601600,
+"clube": "Budapest Honvéd FC",
+"liga": "Hungary",
+"posicao": 2,
+"objetivo": 9,
+"taca": "",
+"taca_ganha": false,
+"pontos": 10471
+},
+{
+"t": 1689379200,
+"clube": "Marítimo",
+"liga": "Portugal",
+"posicao": 1,
+"objetivo": 8,
+"taca": "Cup Winner",
+"taca_ganha": true,
+"pontos": 33298
+},
+{
+"t": 1689638400,
+"clube": "Rionegro Águilas",
+"liga": "Colombia",
+"posicao": 3,
+"objetivo": 7,
+"taca": "",
+"taca_ganha": false,
+"pontos": 7467
+},
+{
+"t": 1689811200,
+"clube": "Wolverhampton Wanderers",
+"liga": "England",
+"posicao": 1,
+"objetivo": 8,
+"taca": "Cup Winner",
+"taca_ganha": true,
+"pontos": 33017
+},
+{
+"t": 1689984000,
+"clube": "Atalanta",
+"liga": "Italy",
+"posicao": 1,
+"objetivo": 5,
+"taca": "Round of 16",
+"taca_ganha": false,
+"pontos": 24402
+},
+{
+"t": 1690329600,
+"clube": "Marítimo",
+"liga": "Winners Cup",
+"posicao": 4,
+"objetivo": 10,
+"taca": "Group stage",
+"taca_ganha": false,
+"pontos": -659
+},
+{
+"t": 1690675200,
+"clube": "Napoli",
+"liga": "Italy",
+"posicao": 3,
+"objetivo": 3,
+"taca": "",
+"taca_ganha": false,
+"pontos": 5582
+},
+{
+"t": 1690675200,
+"clube": "Fradelos",
+"liga": "Knockout Royale",
+"posicao": 8,
+"objetivo": 64,
+"taca": "Round of 128",
+"taca_ganha": false,
+"pontos": -599
+},
+{
+"t": 1691193600,
+"clube": "Atalanta",
+"liga": "Winners Cup",
+"posicao": 1,
+"objetivo": 6,
+"taca": "Quarter-finalist",
+"taca_ganha": false,
+"pontos": 5311
+},
+{
+"t": 1691366400,
+"clube": "Wolverhampton Wanderers",
+"liga": "Winners Cup",
+"posicao": 1,
+"objetivo": 16,
+"taca": "Runner up",
+"taca_ganha": false,
+"pontos": 12180
+},
+{
+"t": 1691712000,
+"clube": "Juventus",
+"liga": "Italy",
+"posicao": 4,
+"objetivo": 1,
+"taca": "",
+"taca_ganha": false,
+"pontos": 4856
+},
+{
+"t": 1694649600,
+"clube": "Burnley",
+"liga": "England",
+"posicao": 4,
+"objetivo": 16,
+"taca": "Semi-finalist",
+"taca_ganha": false,
+"pontos": 12715
+},
+{
+"t": 1705622400,
+"clube": "Angola",
+"liga": "Africa 2024",
+"posicao": 2,
+"objetivo": 16,
+"taca": "Preliminaries",
+"taca_ganha": false,
+"pontos": -173
+},
+{
+"t": 1706227200,
+"clube": "Porto",
+"liga": "Champions Cup 23/24",
+"posicao": 2,
+"objetivo": 11,
+"taca": "Cup Winner",
+"taca_ganha": true,
+"pontos": 6910
+},
+{
+"t": 1708041600,
+"clube": "England",
+"liga": "World 1998",
+"posicao": 1,
+"objetivo": 4,
+"taca": "Semi-finalist",
+"taca_ganha": false,
+"pontos": 2499
+},
+{
+"t": 1709424000,
+"clube": "Lecce",
+"liga": "Italy",
+"posicao": 1,
+"objetivo": 15,
+"taca": "Cup Winner",
+"taca_ganha": true,
+"pontos": 18689
+},
+{
+"t": 1709510400,
+"clube": "Sporting CP",
+"liga": "Europe Cup KO",
+"posicao": 14,
+"objetivo": 4,
+"taca": "Cup Winner",
+"taca_ganha": true,
+"pontos": 4281
+},
+{
+"t": 1709856000,
+"clube": "Las Palmas",
+"liga": "Spain",
+"posicao": 3,
+"objetivo": 16,
+"taca": "Quarter-finalist",
+"taca_ganha": false,
+"pontos": 13319
+},
+{
+"t": 1709942400,
+"clube": "Rangers",
+"liga": "Scotland",
+"posicao": 4,
+"objetivo": 1,
+"taca": "",
+"taca_ganha": false,
+"pontos": 3362
+},
+{
+"t": 1710201600,
+"clube": "Lecce",
+"liga": "Winners Cup",
+"posicao": 2,
+"objetivo": 2,
+"taca": "Round of 16",
+"taca_ganha": false,
+"pontos": -773
+},
+{
+"t": 1711065600,
+"clube": "Las Palmas",
+"liga": "Winners Cup",
+"posicao": 3,
+"objetivo": 11,
+"taca": "Group stage",
+"taca_ganha": false,
+"pontos": 99
+},
+{
+"t": 1712793600,
+"clube": "Chelsea",
+"liga": "Boss Tournament",
+"posicao": 2,
+"objetivo": 1,
+"taca": "Cup Winner",
+"taca_ganha": true,
+"pontos": 6180
+},
+{
+"t": 1713484800,
+"clube": "All Stars Portugal",
+"liga": "All Stars Battle",
+"posicao": 2,
+"objetivo": 1,
+"taca": "Runner up",
+"taca_ganha": false,
+"pontos": -145
+},
+{
+"t": 1738886400,
+"clube": "All Stars Portugal",
+"liga": "All Stars Battle League",
+"posicao": 1,
+"objetivo": 3,
+"taca": "Cup Winner",
+"taca_ganha": true,
+"pontos": 8498
+},
+{
+"t": 1739404800,
+"clube": "Pep XI",
+"liga": "Pep vs Carlo",
+"posicao": 2,
+"objetivo": 1,
+"taca": "Cup Winner",
+"taca_ganha": true,
+"pontos": 792
+},
+{
+"t": 1740960000,
+"clube": "Paris Saint-Germain",
+"liga": "Champions Cup 24/25",
+"posicao": 1,
+"objetivo": 1,
+"taca": "Runner up",
+"taca_ganha": false,
+"pontos": 7103
+},
+{
+"t": 1741478400,
+"clube": "Real Sociedad",
+"liga": "Spain",
+"posicao": 1,
+"objetivo": 4,
+"taca": "Round of 16",
+"taca_ganha": false,
+"pontos": 8368
+},
+{
+"t": 1741737600,
+"clube": "Borussia Dortmund",
+"liga": "ChampionsCupLast16",
+"posicao": 7,
+"objetivo": 4,
+"taca": "Semi-finalist",
+"taca_ganha": false,
+"pontos": 1026
+},
+{
+"t": 1742515200,
+"clube": "Eintracht Frankfurt",
+"liga": "Germany",
+"posicao": 1,
+"objetivo": 5,
+"taca": "Cup Winner",
+"taca_ganha": true,
+"pontos": 10874
+},
+{
+"t": 1742860800,
+"clube": "Real Sociedad",
+"liga": "Winners Cup",
+"posicao": 1,
+"objetivo": 2,
+"taca": "Semi-finalist",
+"taca_ganha": false,
+"pontos": 1714
+},
+{
+"t": 1743120000,
+"clube": "Auxerre",
+"liga": "France",
+"posicao": 1,
+"objetivo": 14,
+"taca": "Cup Winner",
+"taca_ganha": true,
+"pontos": 15014
+},
+{
+"t": 1743724800,
+"clube": "Eintracht Frankfurt",
+"liga": "Winners Cup",
+"posicao": 1,
+"objetivo": 3,
+"taca": "Quarter-finalist",
+"taca_ganha": false,
+"pontos": -59
+},
+{
+"t": 1743811200,
+"clube": "Real Madrid",
+"liga": "ChampionsCupWinners2",
+"posicao": 3,
+"objetivo": 1,
+"taca": "Cup Winner",
+"taca_ganha": true,
+"pontos": 1964
+},
+{
+"t": 1744502400,
+"clube": "Auxerre",
+"liga": "Winners Cup",
+"posicao": 1,
+"objetivo": 12,
+"taca": "Semi-finalist",
+"taca_ganha": false,
+"pontos": 48
+},
+{
+"t": 1746230400,
+"clube": "Teuta Durres",
+"liga": "Albania",
+"posicao": 1,
+"objetivo": 8,
+"taca": "Cup Winner",
+"taca_ganha": true,
+"pontos": 8532
+},
+{
+"t": 1746230400,
+"clube": "FS La Massana",
+"liga": "Andorra",
+"posicao": 1,
+"objetivo": 3,
+"taca": "Cup Winner",
+"taca_ganha": true,
+"pontos": 6683
+},
+{
+"t": 1747526400,
+"clube": "Espanyol",
+"liga": "Spain",
+"posicao": 3,
+"objetivo": 16,
+"taca": "Runner up",
+"taca_ganha": false,
+"pontos": 2739
+},
+{
+"t": 1792540800,
+"clube": "FC Van",
+"liga": "Armenia",
+"posicao": 3,
+"objetivo": 7,
+"taca": "Cup Winner",
+"taca_ganha": true,
+"pontos": 4105
+},
+{
+"t": 1793923200,
+"clube": "Real Betis",
+"liga": "Spain",
+"posicao": 1,
+"objetivo": 4,
+"taca": "Cup Winner",
+"taca_ganha": true,
+"pontos": 6943
+},
+{
+"t": 1794355200,
+"clube": "Qarabag",
+"liga": "Azerbaijan",
+"posicao": 2,
+"objetivo": 1,
+"taca": "Semi-finalist",
+"taca_ganha": false,
+"pontos": -421
+},
+{
+"t": 1794614400,
+"clube": "SV Ried",
+"liga": "Austria",
+"posicao": 2,
+"objetivo": 6,
+"taca": "Runner up",
+"taca_ganha": false,
+"pontos": 2565
+},
+{
+"t": 1795046400,
+"clube": "Real Betis",
+"liga": "Winners Cup",
+"posicao": 2,
+"objetivo": 6,
+"taca": "Round of 16",
+"taca_ganha": false,
+"pontos": -449
+},
+{
+"t": 1795824000,
+"clube": "KV Mechelen",
+"liga": "Belgium",
+"posicao": 3,
+"objetivo": 6,
+"taca": "Semi-finalist",
+"taca_ganha": false,
+"pontos": 628
+}
+]

@@ -7,6 +7,9 @@ league (``leagueSkillRating``, which goes below zero: losses take points) and ho
 read, plus the bonuses the game lists for that round (``user/skillratingbonuses``). Reads: ``user/accounts``,
 ``user/skillratingbonuses``, ``tiers``, the league, its ``matches/filter`` and ``managers`` (DISCOVERY.md section 3).
 State in ``~/.osmbot/xp.json``. The opponent's rating is the one after the match (the game gives no older one).
+
+After a round with matches logged (or when the file is missing), every past season from ``GET v1.1/user/history``
+goes to ``logs/<machine>/xp/epocas.json`` (club, league, place, goal, cup, the points it gave), for Ver → Experiência.
 """
 from __future__ import annotations
 
@@ -146,7 +149,62 @@ def log_xp(client=None, log=print) -> int:
     if rating is not None:
         data["total"] = rating
     _save(data)
+    if count or not seasons_file().exists():
+        save_seasons(client)
     return count
+
+
+HISTORY_PATH = "/api/v1.1/user/history"  # the trophy cabinet's list (DISCOVERY.md, 2026-11-08); v1 gives no points
+
+
+def seasons_file(repo: Path | None = None) -> Path:
+    repo = repo or logs.repo_folder() or Path.home() / ".osmbot"
+    return repo / "logs" / logs.machine() / "xp" / "epocas.json"
+
+
+def season_list(body) -> list[dict]:
+    """The seasons of ``user/history`` as kept (pure): oldest first, only what the window shows."""
+    rows = (body or {}).get("history") if isinstance(body, dict) else None
+    return sorted(({"t": s.get("timestamp"), "clube": s.get("teamName"), "liga": s.get("leagueTypeName") or s.get("leagueName"),
+                    "posicao": s.get("ranking"), "objetivo": s.get("goal"), "taca": s.get("cupResult"),
+                    "taca_ganha": s.get("hasCupWon"), "pontos": s.get("skillRating")} for s in rows or []),
+                  key=lambda s: s.get("t") or 0)
+
+
+def save_seasons(client, repo: Path | None = None) -> int:
+    """Read every past season (GET only) and keep it in ``logs/<machine>/xp/epocas.json``. Returns how many; never
+    fails (the log must never stop the bot)."""
+    from osmbot.game.client import API_HOST
+
+    try:
+        if (repo or logs.repo_folder()) is None:
+            return 0
+        status, body = client.get(API_HOST + HISTORY_PATH)
+        seasons = season_list(body) if status == 200 else []
+        if seasons:
+            target = seasons_file(repo)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(json.dumps(seasons, ensure_ascii=False, indent=0), encoding="utf-8")
+        return len(seasons)
+    except OSError:
+        return 0
+
+
+def read_seasons(repo: Path | None = None) -> list[dict]:
+    """The seasons of the PC that read them last (``logs/*/xp/epocas.json``: the longest list, the newest on a tie)."""
+    repo = repo or logs.repo_folder()
+    best: list[dict] = []
+    if repo is None:
+        return best
+    for path in (repo / "logs").glob("*/xp/epocas.json"):
+        try:
+            seasons = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        last = lambda rows: max((r.get("t") or 0 for r in rows), default=0)
+        if isinstance(seasons, list) and (len(seasons), last(seasons)) > (len(best), last(best)):
+            best = seasons
+    return best
 
 
 def read_lines(repo: Path | None = None) -> list[dict]:

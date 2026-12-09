@@ -1076,6 +1076,95 @@ class InventoryBadge(QWidget):
         self.setToolTip(tip_html(view["rows"]))
 
 
+def tier_file(level: int) -> Path:
+    """The game's shield of a manager's level (``babyshield_tier<n>.png`` from the site, owner 2026-12-09; D-033)."""
+    return ASSETS / f"tier{level}.png"
+
+
+class XpBar(QWidget):
+    """A thin bar: how far the rating is through its level."""
+
+    def __init__(self):
+        super().__init__()
+        self.fraction = 0.0
+        self.setFixedSize(92, 6)
+
+    def paintEvent(self, _event) -> None:
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.Antialiasing)
+        painter.setPen(Qt.NoPen)
+        painter.setBrush(QColor(RING_TRACK))
+        painter.drawRoundedRect(QRectF(0, 0, self.width(), self.height()), 3, 3)
+        if self.fraction > 0:
+            painter.setBrush(QColor(ACCENT))
+            painter.drawRoundedRect(QRectF(0, 0, max(self.height(), self.width() * self.fraction), self.height()), 3, 3)
+        painter.end()
+
+
+def xp_tip(view: dict) -> str:
+    """The XP's hover: the level on top, then one row per match of the last 7 days (date, club, score and rival,
+    who he was, the change in colour), and the sum."""
+    from html import escape
+
+    def cell(text: str, colour: str = "#c9ccef", right: bool = False, bold: bool = False) -> str:
+        return (f"<td align='{'right' if right else 'left'}' style='padding:2px 7px; white-space:nowrap; color:{colour};"
+                f"{' font-weight:600;' if bold else ''}'>{escape(tr(text)).replace(' ', '&nbsp;')}</td>")
+
+    rows = "".join("<tr>" + cell(r["when"], MUTED) + cell(r["club"]) + cell(r["match"]) + cell(r["rival"], MUTED)
+                   + cell(r["value"], COLOURS[r["colour"]], True, True) + "</tr>" for r in view["rows"])
+    line = "1px solid rgba(139, 140, 248, 90)"
+    foot = (f"<tr><td colspan='5' style='padding:5px 7px 1px 7px; border-top:{line if rows else 'none'};"
+            f" color:{COLOURS[view['foot_colour']]}; font-weight:600'>{escape(tr(view['foot']))}</td></tr>")
+    return TIP_TITLE.format(escape(tr(view["title"]))) + f"<table cellspacing='0' cellpadding='0'>{rows}{foot}</table>"
+
+
+class XpBadge(QWidget):
+    """The top bar's XP (owner, 2026-12-09), beside the inventory: the game's shield of the level, the rating and a
+    bar through the level; the last 7 days on hover; a click opens Ver → Experiência."""
+
+    def __init__(self, on_click=None):
+        super().__init__()
+        self.on_click = on_click
+        row = QHBoxLayout(self)
+        row.setContentsMargins(0, 0, 0, 0)
+        row.setSpacing(6)
+        self.shield = QLabel()
+        self.shield.setFixedSize(30, 30)
+        self.shield.setStyleSheet("background: transparent;")
+        row.addWidget(self.shield, 0, Qt.AlignVCenter)
+        column = QVBoxLayout()
+        column.setContentsMargins(0, 0, 0, 0)
+        column.setSpacing(3)
+        self.number = text_label(9, True)
+        self.bar = XpBar()
+        column.addWidget(self.number)
+        column.addWidget(self.bar)
+        row.addLayout(column)
+        self.level = None
+        self.setCursor(Qt.PointingHandCursor)
+        self.setVisible(False)
+
+    def show_xp(self, view: dict | None) -> None:
+        self.setVisible(bool(view))
+        if not view:
+            return
+        if view["level"] != self.level:
+            self.level = view["level"]
+            shield = QPixmap(str(tier_file(self.level)))
+            if not shield.isNull():
+                shield = shield.scaled(60, 60, Qt.KeepAspectRatio, Qt.SmoothTransformation)
+                shield.setDevicePixelRatio(2)
+            self.shield.setPixmap(shield)
+        self.number.setText(view["rating"])
+        self.bar.fraction = view["fraction"]
+        self.bar.update()
+        self.setToolTip(xp_tip(view))
+
+    def mousePressEvent(self, event) -> None:
+        if event.button() == Qt.LeftButton and self.on_click:
+            self.on_click()
+
+
 class EventLabel(QLabel):
     """The top bar's event (owner, 2026-10-12): the one going on or the next, with its date; the calendar opens
     while the mouse is over it (and stays while the mouse is on the calendar)."""
@@ -2793,6 +2882,9 @@ class MainWindow(QMainWindow):
         self.event_label = EventLabel()  # after the dailies, where there is room (owner, 2026-10-12)
         bar.addWidget(self.event_label)
         bar.addStretch(1)
+        self.xp = XpBadge(self.show_xp)  # the manager's level and XP, beside the inventory (owner, 2026-12-09)
+        bar.addWidget(self.xp)
+        bar.addSpacing(14)
         self.inventory = InventoryBadge()  # on the right, by the bot's state (owner, 2026-10-12)
         bar.addWidget(self.inventory)
         bar.addSpacing(16)
@@ -2950,7 +3042,8 @@ class MainWindow(QMainWindow):
         bot.addSeparator()
         bot.addAction(self.quit_action)
         view = self.menuBar().addMenu(tr("Ver"))
-        for action in (self.reload_action, self.data_action, self.videos_log_action):
+        self.xp_action = QAction(tr("Experiência (XP)"), self, triggered=self.show_xp)  # owner, 2026-12-09
+        for action in (self.reload_action, self.data_action, self.videos_log_action, self.xp_action):
             view.addAction(action)
         self.videos_action = QAction(tr("Vídeos na timeline"), self, checkable=True,  # owner, 2026-11-19
                                      checked=get_pref("timeline_videos", True) is not False,
@@ -3330,7 +3423,8 @@ class MainWindow(QMainWindow):
         view = board_view(self.payload.get("snapshot"), self.payload.get("stats") if running else None, now,
                           self.payload.get("doing") if running else None, self.payload.get("history") if running else None,
                           language(), settings.load(), settings.load_account(), get_pref("timeline_videos", True) is not False,
-                          wallet.since((self.payload.get("stats") or {}).get("start")) if running else None)
+                          wallet.since((self.payload.get("stats") or {}).get("start")) if running else None,
+                          self.xp_lines())
         if not view:
             return
         self._show_clubs(view["clubs"])
@@ -3344,6 +3438,7 @@ class MainWindow(QMainWindow):
         self.daily.show_steps([(kind, tr(text), colour, tip) for kind, text, colour, tip in view["daily"]])  # tip: rows
         self.event_label.show_calendar(view["event"])
         self.inventory.show_inventory(view["inventory"])
+        self.xp.show_xp(view["xp"])
         if running:
             doing = view["timeline"]["now"] or "a trabalhar…"
         else:
@@ -3428,6 +3523,31 @@ class MainWindow(QMainWindow):
             QApplication.restoreOverrideCursor()
         self.data_window.show()
         dark_title_bar(self.data_window)
+
+    def xp_lines(self) -> list[dict]:
+        """The XP log (``logs/*/xp``) for the top bar's hover, read again at most once a minute."""
+        from osmbot.game import xplog
+
+        at, lines = getattr(self, "_xp_lines", (0.0, []))
+        if time.time() - at > 60:
+            try:
+                lines = xplog.read_lines()
+            except Exception:
+                lines = []
+            self._xp_lines = (time.time(), lines)
+        return lines
+
+    def show_xp(self) -> None:
+        """Ver → Experiência (owner, 2026-12-09): the whole XP history, read again each time the window opens."""
+        from osmbot.gui.xp_window import XpWindow
+
+        old = getattr(self, "xp_window", None)
+        if old is not None:
+            old.deleteLater()
+        snapshot = self.payload.get("snapshot") or {}
+        self.xp_window = XpWindow(snapshot.get("xp"), self)
+        self.xp_window.show()
+        dark_title_bar(self.xp_window)
 
     def show_videos(self) -> None:
         """Ver → Vídeos (owner, 2026-11-19): the videos tried each day, read again each time the window opens."""

@@ -4,6 +4,15 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-PT/1.1.0/); 
 
 Este ficheiro é o **histórico de versões, para quem lê o repo**. O diário interno de cada sessão de trabalho está em [`docs/WORKLOG.md`](docs/WORKLOG.md).
 
+## [0.23.0] — 2026-12-09
+
+O nível e a experiência (XP) do treinador na janela, com todo o histórico.
+
+### Adicionado
+- **Nível e XP na barra de cima**, ao lado do inventário: o escudo do nível tirado do próprio jogo, a XP da conta e uma barra com o progresso dentro do nível. Ao passar o rato: quanto falta para o nível seguinte e cada jogo dos últimos 7 dias com o que mexeu na XP (verde/vermelho) e a soma. Um clique abre a janela da XP.
+- **Ver → Experiência (XP):** o gráfico da XP jogo a jogo, com os níveis a tracejado; todos os jogos registados com os bónus; quanto vale cada resultado contra humanos e contra a CPU (sem os bónus de fim de época); e todas as épocas do Armário de troféus, com os pontos de cada uma (já com as derrotas e o bónus de fim de época), o total da conta depois dela e a XP lida nesse dia. O total fecha na XP de hoje, com uma linha para as ligas a decorrer e outra para os pontos perdidos fora do histórico.
+- O bot guarda as épocas em `logs/<PC>/xp/epocas.json` depois de cada jornada com jogos.
+
 ## [0.22.6] — 2026-12-01
 
 A faixa SALE aparece sempre, em todos os clubes.

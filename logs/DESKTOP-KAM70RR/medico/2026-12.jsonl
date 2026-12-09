@@ -1,3 +1,13 @@
 {"t":1796133293,"evento":"levantar","tipo":"doctor","clube":"leagues/229039036/teams/12","semana":17,"caso":11892437,"jogador":993235689,"nome":"Kvaratskhelia","antes":{"fora":2,"lesao":22,"suspensao":0},"depois":{"fora":1,"lesao":22,"suspensao":0}}
 {"t":1796133295,"evento":"pôr","tipo":"doctor","clube":"leagues/229039036/teams/12","semana":17,"jogador":993235689,"nome":"Kvaratskhelia","antes":{"fora":1,"lesao":22,"suspensao":0}}
 {"t":1796133297,"evento":"levantar","tipo":"lawyer","clube":"leagues/229039036/teams/12","semana":17,"caso":12764193,"jogador":991959614,"nome":"Bastoni","antes":{"fora":2,"lesao":0,"suspensao":54},"depois":{"fora":1,"lesao":0,"suspensao":54}}
+{"t":1796342070,"evento":"pôr","tipo":"doctor","clube":"leagues/240041335/teams/6","semana":9,"jogador":799514807,"nome":"van de Ven","antes":{"fora":2,"lesao":25,"suspensao":0}}
+{"t":1796342074,"evento":"pôr","tipo":"lawyer","clube":"leagues/78927532/teams/9","semana":19,"jogador":1099443151,"nome":"van Hecke","antes":{"fora":6,"lesao":0,"suspensao":16}}
+{"t":1796434329,"evento":"levantar","tipo":"doctor","clube":"leagues/240041335/teams/6","semana":10,"caso":11514585,"jogador":796826041,"nome":"Carreras","antes":{"fora":1,"lesao":29,"suspensao":0},"depois":{"fora":0,"lesao":0,"suspensao":0}}
+{"t":1796576755,"evento":"pôr","tipo":"doctor","clube":"leagues/240041335/teams/6","semana":11,"jogador":799514807,"nome":"van de Ven","antes":{"fora":2,"lesao":25,"suspensao":0}}
+{"t":1796585994,"evento":"pôr","tipo":"doctor","clube":"leagues/234041865/teams/14","semana":8,"jogador":800729598,"nome":"Touré","antes":{"fora":3,"lesao":29,"suspensao":0}}
+{"t":1796605784,"evento":"levantar","tipo":"doctor","clube":"leagues/240041335/teams/6","semana":12,"caso":11518201,"jogador":799514807,"nome":"van de Ven","antes":{"fora":1,"lesao":25,"suspensao":0},"depois":{"fora":0,"lesao":0,"suspensao":0}}
+{"t":1796673133,"evento":"pôr","tipo":"doctor","clube":"leagues/78927532/teams/9","semana":23,"jogador":1099851450,"nome":"Lamine Yamal","antes":{"fora":4,"lesao":15,"suspensao":0}}
+{"t":1796735247,"evento":"levantar","tipo":"doctor","clube":"leagues/78927532/teams/9","semana":23,"caso":14853033,"jogador":1099851450,"nome":"Lamine Yamal","antes":{"fora":4,"lesao":15,"suspensao":0},"depois":{"fora":3,"lesao":15,"suspensao":0}}
+{"t":1796735249,"evento":"pôr","tipo":"doctor","clube":"leagues/78927532/teams/9","semana":23,"jogador":1099851450,"nome":"Lamine Yamal","antes":{"fora":3,"lesao":15,"suspensao":0}}
+{"t":1796764085,"evento":"levantar","tipo":"doctor","clube":"leagues/78927532/teams/9","semana":24,"caso":14854538,"jogador":1099851450,"nome":"Lamine Yamal","antes":{"fora":2,"lesao":15,"suspensao":0},"depois":{"fora":0,"lesao":0,"suspensao":0}}

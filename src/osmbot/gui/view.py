@@ -174,6 +174,39 @@ def inventory_view(items: list[dict] | None, now: float, lang: str = "pt") -> di
     return {"warn": warn, "rows": rows}
 
 
+def xp_view(xp: dict | None, lines: list[dict] | None, now: float, lang: str = "pt") -> dict | None:
+    """The top bar's XP (owner, 2026-12-09): the game's level shield, the rating and a bar through the level; on
+    hover every match of the last 7 days with what it moved, newest first. None while the rating is unknown."""
+    from datetime import datetime
+
+    from osmbot.analysis import xp as study
+
+    level = study.tier((xp or {}).get("rating"), (xp or {}).get("tiers"))
+    if not level:
+        return None
+    rating = xp["rating"]
+    if level["top"]:
+        title = _say(lang, f"Nível {level['level']} (o máximo) · {study.n(rating)}", f"Level {level['level']} (the top) · {study.n(rating)}")
+    else:
+        title = _say(lang, f"Nível {level['level']} · {study.n(rating)} · faltam {study.n(level['left'])} para o nível {level['level'] + 1}",
+                     f"Level {level['level']} · {study.n(rating)} · {study.n(level['left'])} to level {level['level'] + 1}")
+    kept, total = study.recent(lines or [], now)
+    rows = []
+    for line in kept:
+        value = study.change(line)
+        human = line.get("adversario_humano")
+        who = (_say(lang, "humano ", "manager ") + study.n(line.get("rating_adversario"))) if human else "CPU"
+        rows.append({"when": f"{datetime.fromtimestamp(line.get('t', 0)):%d/%m}", "club": line.get("clube") or "?",
+                     "match": f"{line.get('golos') or ''} {line.get('adversario') or '?'}", "rival": who,
+                     "result": line.get("resultado") or "", "value": study.signed(value),
+                     "colour": GREEN if value > 0 else RED if value < 0 else GREY})
+    days = study.RECENT_DAYS
+    foot = (_say(lang, f"Últimos {days} dias: {study.signed(total)} em {len(kept)} jogos", f"Last {days} days: {study.signed(total)} in {len(kept)} matches")
+            if kept else _say(lang, f"Nenhum jogo registado nos últimos {days} dias", f"No match logged in the last {days} days"))
+    return {"level": level["level"], "rating": study.n(rating), "fraction": level["fraction"], "title": title,
+            "rows": rows, "foot": foot, "foot_colour": GREEN if total > 0 else RED if total < 0 else GREY}
+
+
 TOP_PLACES, BOTTOM_PLACES = 2, 3  # squad value: 1st-2nd green, the last 3 red, yellow in between (owner, 2026-10-10)
 
 
@@ -906,7 +939,8 @@ def calendar_view(months: list[dict] | None, now: float, lang: str = "pt") -> di
 
 def board_view(snapshot: dict | None, stats: dict | None, now: float, doing: dict | None = None,
                history: list[dict] | None = None, lang: str = "pt", switches: dict | None = None,
-               account: dict | None = None, videos: bool = True, coins_log: list[dict] | None = None) -> dict | None:
+               account: dict | None = None, videos: bool = True, coins_log: list[dict] | None = None,
+               xp_lines: list[dict] | None = None) -> dict | None:
     """Everything the window shows for one moment (None while there is nothing read yet). ``switches`` and
     ``account`` (D-104) leave out of the timeline what the client turned off."""
     if not snapshot:
@@ -921,5 +955,6 @@ def board_view(snapshot: dict | None, stats: dict | None, now: float, doing: dic
             "daily": [piece for piece in daily if piece[0] != "waiting"],  # the new day is on the timeline
             "event": calendar_view(snapshot.get("calendar"), now, lang),
             "inventory": inventory_view(snapshot.get("inventory"), now, lang),
+            "xp": xp_view(snapshot.get("xp"), xp_lines, now, lang),
             "timeline": {"future": future_view(snapshot, now, switches, account, videos), "past": past_view(history or []),
                          "now": (doing or {}).get("text") or ""}}

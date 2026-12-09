@@ -2,6 +2,16 @@
 
 Entradas mais recentes primeiro. Cada sessão: o que se fez · o que ficou por fazer · próximo passo.
 
+## 2026-12-09 — Nível e XP na barra de cima; Ver → Experiência (DESKTOP-KAM70RR)
+
+- **Dono:** ao lado do inventário, o nível (ícone do próprio jogo) e a XP numa barra com o histórico no hover; no menu, uma secção com o histórico completo. Escolhas: barra = progresso dentro do nível; hover = últimos 7 dias; janela com gráfico, jogos, médias e épocas.
+- **Ícone:** o escudo do nível está nos templates da página com sessão iniciada (lida só com GET, headless, sem gravar a sessão): `babyshield_tier<n>.png` → `gui/assets/tier1.png`–`tier10.png` (D-033 atualizado). `DISCOVERY.md`: caminhos dos escudos, campos de `v1.1/user/history`, bónus = variação do jogo (275/275).
+- **Feito:** `analysis/xp.py` (puro: nível, variação por jogo, últimos 7 dias, médias sem os bónus de fim de época, pontos do gráfico, épocas com total); `dashboard.collect` leva `xp` (`skillRating` do `user/accounts` que já lia + `tiers`, 1 GET por arranque); `view.xp_view`; `window.XpBadge` (escudo, número, barra; hover com os jogos dos 7 dias; clique abre a janela); Ver → Experiência (XP) = `gui/xp_window.py` (gráfico do rating com os níveis a tracejado, jogos registados ou soma das épocas desde 2023; tabela de jogos; médias; épocas). `xplog` grava as épocas em `logs/<PC>/xp/epocas.json` depois de uma jornada com jogos (ou se faltar); gravado hoje à mão (51 épocas, só GET). 9 testes novos; 681 testes. Capturas fora do ecrã.
+- **Dono: "o total de 422 está errado".** Verificado: os pontos por época já descontam derrotas e incluem o bónus (batem com os jogos registados); o erro era a soma acumulada (16 300 acima da conta). **Feito:** sai a coluna "Total" e o gráfico da soma das épocas; entra "Conta no fim" = rating real da conta no fim da época, do registo da XP (só desde 17/10/2026). 681 testes.
+- **Investigação do buraco (dono: "investiga"; "não faço ideia" se jogou entre 05/2025 e 10/2026):** ver `DISCOVERY.md` (2026-12-09): `highestSkillRating` 409 817 ≈ soma das épocas até 05/2025; desde 17/10 bate ao ponto; −13 273 sem época no histórico entre 05/2025 e 10/2026, causa por saber (ligas deixadas a meio ou inatividade; pesquisa na web sem nada). **Feito:** "Total" volta, a fechar na conta: linha "Ligas a decorrer" (saldos, do `user/accounts` que o quadro já lê: `snapshot.xp.running`) e "Fora do histórico" no sítio do buraco. 682 testes.
+- **Versão 0.23.0 (pedido do dono):** `pyproject`, `__init__`, `CHANGELOG`, `README`, `dist/release-notes-v0.23.0.md`; dist do Windows refeito aqui (portátil 556 MB, zip 206 MB, instalador 149 MB; `status` da versão portátil testado). 682 testes. **Por fazer (dono):** commit, push, `gh release create v0.23.0`.
+- **Por fazer:** ver na janela a sério (só ao reiniciar o bot); o hover dos 7 dias tem ~27 linhas com 4 clubes; se for comprido demais, encurtar. Versão e commit: quando o dono pedir.
+
 ## 2026-12-01 — D-125: 5 defesas fora com forças parecidas (DESKTOP-KAM70RR)
 
 - Pré-jogo do clube da Bósnia (fora, Siroki Brijeg, +1 %): o "Onze" pedia 4-3-3 A com o 5-3-2 escolhido (6 defesas no plantel, sem MDC). Nos registos o Siroki joga 5 ou 6 defesas em casa e 4-3-3 B fora, sempre em contra-ataque; contra o 5-2-3 com forças parecidas o 5-3-2 deu 1,33 pts/jogo (3) e o 4-3-3 A 0,93 (14).
