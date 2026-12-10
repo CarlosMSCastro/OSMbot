@@ -248,3 +248,44 @@
 {"t":1796781875,"saldo":3629,"antes":3628,"diferenca":1,"partes":{"vídeos da loja":1}}
 {"t":1796782057,"saldo":3631,"antes":3629,"diferenca":2,"partes":{"vídeos da loja":2}}
 {"t":1796782089,"saldo":3632,"antes":3631,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1796843662,"saldo":3587,"antes":3627,"diferenca":-40,"partes":{"estádio":-40}}
+{"t":1796843935,"saldo":3587,"antes":3587,"diferenca":0,"partes":{"vídeos da loja":2,"transferências":-2},"jogadores":["Osimhen","Brahimi"]}
+{"t":1796844058,"saldo":3588,"antes":3587,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1796844297,"saldo":3589,"antes":3588,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1796844475,"saldo":3591,"antes":3589,"diferenca":2,"partes":{"vídeos da loja":2}}
+{"t":1796844655,"saldo":3593,"antes":3591,"diferenca":2,"partes":{"vídeos da loja":2}}
+{"t":1796844713,"saldo":3594,"antes":3593,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1796848795,"saldo":3630,"antes":3594,"diferenca":36,"partes":{"recompensas":36}}
+{"t":1796848975,"saldo":3632,"antes":3630,"diferenca":2,"partes":{"vídeos da loja":2}}
+{"t":1796849156,"saldo":3634,"antes":3632,"diferenca":2,"partes":{"vídeos da loja":2}}
+{"t":1796849337,"saldo":3636,"antes":3634,"diferenca":2,"partes":{"vídeos da loja":2}}
+{"t":1796849515,"saldo":3638,"antes":3636,"diferenca":2,"partes":{"vídeos da loja":2}}
+{"t":1796849695,"saldo":3639,"antes":3638,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1796852493,"saldo":3640,"antes":3639,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1796852718,"saldo":3642,"antes":3640,"diferenca":2,"partes":{"vídeos da loja":2}}
+{"t":1796852819,"saldo":3643,"antes":3642,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1796852935,"saldo":3644,"antes":3643,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1796853061,"saldo":3645,"antes":3644,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1796853835,"saldo":3646,"antes":3645,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1796853913,"saldo":3648,"antes":3646,"diferenca":2,"partes":{"vídeos da loja":2}}
+{"t":1796856215,"saldo":3649,"antes":3648,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1796856358,"saldo":3650,"antes":3649,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1796856535,"saldo":3652,"antes":3650,"diferenca":2,"partes":{"vídeos da loja":1,"fora do bot":1}}
+{"t":1796856715,"saldo":3653,"antes":3652,"diferenca":1,"partes":{"vídeos da loja":2,"fora do bot":-1}}
+{"t":1796856788,"saldo":3654,"antes":3653,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1796857327,"saldo":3615,"antes":3654,"diferenca":-39,"partes":{"estádio":-39}}
+{"t":1796858875,"saldo":3616,"antes":3615,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1796859003,"saldo":3618,"antes":3616,"diferenca":2,"partes":{"vídeos da loja":2}}
+{"t":1796860855,"saldo":3619,"antes":3618,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1796861035,"saldo":3621,"antes":3619,"diferenca":2,"partes":{"vídeos da loja":2}}
+{"t":1796861218,"saldo":3622,"antes":3621,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1796861395,"saldo":3623,"antes":3622,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1796861508,"saldo":3624,"antes":3623,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1796861703,"saldo":3627,"antes":3624,"diferenca":3,"partes":{"fora do bot":3}}
+{"t":1796862485,"saldo":3628,"antes":3627,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1796862575,"saldo":3629,"antes":3628,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1796862655,"saldo":3630,"antes":3629,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1796864402,"saldo":3631,"antes":3630,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1796864591,"saldo":3632,"antes":3631,"diferenca":1,"partes":{"vídeos da loja":1}}
+{"t":1796865531,"saldo":3634,"antes":3632,"diferenca":2,"partes":{"vídeos da loja":2}}
+{"t":1796865711,"saldo":3636,"antes":3634,"diferenca":2,"partes":{"vídeos da loja":2}}

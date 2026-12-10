@@ -2,6 +2,17 @@
 
 Entradas mais recentes primeiro. Cada sessão: o que se fez · o que ficou por fazer · próximo passo.
 
+## 2026-12-10 — Escolha do clube no Cazaquistão (DESKTOP-KAM70RR)
+
+- **Dono:** acabou a época de um clube (espaço 3 livre); quer o Cazaquistão (ordem da lista). Não é obrigatório ser campeão: basta o objetivo. Liga com poucos humanos e comprida é "chata".
+- **Só leituras (GET no browser do dono, com a sessão dele):** a API responde numa liga onde não estamos (`DISCOVERY.md`, 2026-12-10): lista das ligas do país, clubes (objetivo, humano ou não), plantéis com valor, classificação, calendário inteiro, treinadores (`lastLoginTimestamp`). Só há **6 ligas** abertas (não há outras).
+- **Valor ≈ nível:** nos relatórios do analista (4 172 jogadores), log(valor) cresce em linha com o nível da posição (×2,2 por 10 níveis, erro ~12 %). Não foi preciso: a API dá o valor.
+- **Ritmo do dono:** Neman Grodno 884 M à semana 25 (bots da liga ~27 M); Septemvri 265 M à semana 11; mesmo assim o Neman é o 4.º plantel (o humano da frente tem 1 267 M).
+- **Ligas analisadas:** 231017964 (sem. 3, 2 humanos: um com 173 M); 221042833 (sem. 3, 11 humanos); **247029216** (sem. 7, 4 humanos 103–193 M, todos ativos); 246040991 (sem. 10, 9 humanos 56–601 M; melhor livre 83 M, 10.º, fora da taça, objetivo 5 = passar 5 humanos); 230028265 e 221040025 (sem. 20 e 25, tarde demais).
+- **Recomendação: Yelimay Semey na 247029216.** Objetivo 7.º, está 8.º com 8 pts (a 1 pt do 7.º); 28,5 M, 24 jogadores; 7 jogos contra humanos em 24. **Na taça:** quartos na semana 16 em casa contra um clube humano (119 M). Campeonato improvável: o líder (humano, 193 M, 6 vitórias em 6) vai 10 pts à frente e cresce ao nosso ritmo.
+- **Em aberto:** o dono pensa em criar uma liga (320 boss coins; da última vez só entrou 1 treinador). **Por verificar:** se uma liga criada conta para o país (o site só conta ligas "Major"); ver em `user/history` a época da liga que ele criou.
+- **Próximo passo:** o dono decide entre o Yelimay (247029216) e criar uma liga; se quiser, ver `user/history` primeiro. A escolha do clube é dele (escrita na conta).
+
 ## 2026-12-09 — Nível e XP na barra de cima; Ver → Experiência (DESKTOP-KAM70RR)
 
 - **Dono:** ao lado do inventário, o nível (ícone do próprio jogo) e a XP numa barra com o histórico no hover; no menu, uma secção com o histórico completo. Escolhas: barra = progresso dentro do nível; hover = últimos 7 dias; janela com gráfico, jogos, médias e épocas.
